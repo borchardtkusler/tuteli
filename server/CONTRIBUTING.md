@@ -1,28 +1,28 @@
 # Tuteli
 
-Este é o projeto **Tuteli**.
+This is the **Tuteli** project.
 
-## Como rodar localmente
+## How to run locally
 
-1. Crie um ambiente virtual Python (versão 3.11):
+1. Create a Python virtual environment (version 3.11):
 
   ```bash
   python3.11 -m venv venv
   source venv/bin/activate
   ```
 
-2. Instale as dependências:
+2. Install the dependencies:
 
   ```bash
   pip install -r requirements.txt
   ```
 
-3. Esteja no diretório do servidor:
+3. Make sure you are in the server directory:
 ```bash
 cd tuteli/server
 ```
 
-4. Exporte as variáveis de ambiente e inicie o servidor Flask:
+4. Export the environment variables and start the Flask server:
 
   ```bash
   export FLASK_APP=src.app
@@ -30,19 +30,18 @@ cd tuteli/server
   flask run
   ```
 
-## Estrutura
+## Structure
 
 ```
-sarc/
-├── psycopg2*             # Arquivos da dependência psycopg2 para uso na função Lambda
-├── src/                  # Código-fonte da aplicação
-│   ├── app.py            # Ponto de entrada principal (Flask)
-│   ├── models/           # Modelos de dados
-│   ├── routes/           # Rotas/endpoints da API
-│   └── services/         # Lógica de negócio e serviços auxiliares
-├── tests/                # Testes automatizados
-├── requirements.txt      # Dependências Python
-├── serverless.yml        # Configuração do Serverless Framework
-├── terraform/            # Scripts e módulos Terraform
-└── README.md             # Documentação do projeto
+tuteli/server/
+├── src/                  # Application source code
+│   ├── app.py            # Main entry point (Flask)
+│   ├── models/           # Data models
+│   ├── routes/           # API routes/endpoints
+│   └── services/         # Business logic and helper services
+├── tests/                # Automated tests
+├── requirements.txt      # Python dependencies
+├── serverless.yml        # Serverless Framework configuration
+├── terraform/            # Terraform scripts and modules
+└── README.md             # Project documentation
 ```
