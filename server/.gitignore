@@ -5,6 +5,9 @@ instance/
 node_modules/
 .env
 
+# Venv
+venv/
+
 # Terraform
 .terraform/
 

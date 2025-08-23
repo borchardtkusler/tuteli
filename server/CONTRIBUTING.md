@@ -22,23 +22,23 @@ Commits shall contain a brief description of what was implemented. This helps ma
 
 ## How to run locally
 
-1. Create a Python virtual environment (version 3.11):
+1. Make sure you are in the server directory:
+  ```bash
+  cd server
+  ```
+
+2. Create a Python virtual environment (version 3.11):
 
   ```bash
   python3.11 -m venv venv
   source venv/bin/activate
   ```
 
-2. Install the dependencies:
+3. Install the dependencies:
 
   ```bash
   pip install -r requirements.txt
   ```
-
-3. Make sure you are in the server directory:
-```bash
-cd tuteli/server
-```
 
 4. Export the environment variables and start the Flask server:
 
