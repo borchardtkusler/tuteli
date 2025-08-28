@@ -3,13 +3,13 @@ import { ReactNode } from 'react';
 import { clsx } from 'clsx';
 
 type Weight = 'regular' | 'medium' | 'semibold' | 'bold';
-type Size = 'title-xl' | 'title-lg' | 'title-md' | 'title-sm';
+type Size = 'xl' | 'lg' | 'md' | 'sm';
 
 const SIZE_CLASS: Record<Size, string> = {
-	'title-xl': 'text-title-xl',
-	'title-lg': 'text-title-lg',
-	'title-md': 'text-title-md',
-	'title-sm': 'text-title-sm',
+	xl: 'text-title-xl',
+	lg: 'text-title-lg',
+	md: 'text-title-md',
+	sm: 'text-title-sm',
 };
 
 const FONT_MAP: Record<Weight, string> = {
@@ -20,20 +20,13 @@ const FONT_MAP: Record<Weight, string> = {
 };
 
 type Props = TextProps & {
-	weight?: Weight;
-	size?: Size;
+	weight: Weight;
+	size: Size;
 	className?: string;
 	children: ReactNode;
 };
 
-export function Title({
-	weight = 'bold',
-	size = 'title-md',
-	className,
-	style,
-	children,
-	...rest
-}: Props) {
+export function Title({ weight, size, className, style, children, ...rest }: Props) {
 	const fontFamily = FONT_MAP[weight];
 	return (
 		<RNText
