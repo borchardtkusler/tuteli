@@ -9,7 +9,42 @@ module.exports = {
 
 	presets: [require('nativewind/preset')],
 	theme: {
-		extend: {},
+		extend: {
+			colors: {
+				blue: {
+					100: '#B7D7F0',
+					200: '#3891A6',
+					300: '#20325D',
+				},
+				brown: {
+					100: '#A08794',
+					200: '#391407',
+				},
+				warm: {
+					100: '#180F1D',
+					200: '#B9314F',
+				},
+				neutral: {
+					100: '#FAEDE2',
+					200: '#180F1D',
+				},
+			},
+			fontSize: {
+				'title-xl': ['32px', { lineHeight: '40px' }],
+				'title-lg': ['28px', { lineHeight: '36px' }],
+				'title-md': ['24px', { lineHeight: '32px' }],
+				'title-sm': ['20px', { lineHeight: '28px' }],
+
+				'subtitle-lg': ['20px', { lineHeight: '28px' }],
+				'subtitle-md': ['18px', { lineHeight: '26px' }],
+				'subtitle-sm': ['16px', { lineHeight: '24px' }],
+
+				'body-lg': ['18px', { lineHeight: '26px' }],
+				'body-md': ['16px', { lineHeight: '24px' }],
+				'body-sm': ['14px', { lineHeight: '22px' }],
+				'body-xs': ['12px', { lineHeight: '18px' }],
+			},
+		},
 	},
 	plugins: [],
 };
