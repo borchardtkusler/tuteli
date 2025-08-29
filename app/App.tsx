@@ -5,13 +5,18 @@ import { useColorScheme } from 'react-native';
 import { useMemo } from 'react';
 
 import 'react-native-gesture-handler';
+import './styles/nativewind-interop';
 
 import Navigation from './navigation';
+
+import { Provider as PaperProvider, MD3DarkTheme, MD3LightTheme } from 'react-native-paper';
 import { useFonts } from 'expo-font';
 
 export default function App() {
 	const colorScheme = useColorScheme();
-	const theme = useMemo(
+	const paperTheme = colorScheme === 'dark' ? MD3DarkTheme : MD3LightTheme;
+
+	const navTheme = useMemo(
 		() => (colorScheme === 'dark' ? DarkTheme : DefaultTheme),
 		[colorScheme]
 	);
@@ -35,5 +40,9 @@ export default function App() {
 
 	if (!fontsLoaded) return null;
 
-	return <Navigation theme={theme} />;
+	return (
+		<PaperProvider theme={paperTheme}>
+			<Navigation theme={navTheme} />
+		</PaperProvider>
+	);
 }
