@@ -1,7 +1,7 @@
 import './global.css';
 
 import { DefaultTheme, DarkTheme } from '@react-navigation/native';
-import { useColorScheme } from 'react-native';
+import { ImageBackground, useColorScheme } from 'react-native';
 import { useMemo } from 'react';
 
 import 'react-native-gesture-handler';
@@ -42,7 +42,12 @@ export default function App() {
 
 	return (
 		<PaperProvider theme={paperTheme}>
-			<Navigation theme={navTheme} />
+			<ImageBackground
+				source={require('./assets/background-light.png')}
+				className="flex-1"
+				resizeMode="cover">
+				<Navigation theme={navTheme} />
+			</ImageBackground>
 		</PaperProvider>
 	);
 }

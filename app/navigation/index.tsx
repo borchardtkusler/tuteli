@@ -4,12 +4,19 @@ import { createStackNavigator } from '@react-navigation/stack';
 /* Import screens' components here */
 import Home from '../screens/example/Home';
 import About from '../screens/example/About';
+import Onboading from 'screens/Onboarding';
 
 /* Add screens to the navigator */
 const Stack = createStackNavigator({
 	screens: {
 		Home,
 		About,
+		Onboading,
+	},
+	screenOptions: {
+		contentStyle: { backgroundColor: 'transparent' },
+		headerStyle: { backgroundColor: 'transparent' },
+		cardStyle: { backgroundColor: 'transparent' },
 	},
 });
 

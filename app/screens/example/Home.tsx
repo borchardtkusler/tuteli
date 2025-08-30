@@ -7,17 +7,19 @@ const Home = () => {
 	const navigation = useNavigation();
 
 	return (
-		<View className="flex-1 bg-gray-100">
+		<View className="flex-1 ">
 			<Title className="m-4 text-center" size="lg" weight="bold">
 				Home Screen
 			</Title>
-			<Button
-				radius={8}
-				size="md"
-				variant="primary"
-				onPress={() => alert('Button Pressed!')}>
-				Componente de botão
-			</Button>
+			<View className="m-4 flex">
+				<Button
+					radius={8}
+					size="md"
+					variant="primary"
+					onPress={() => alert('Button Pressed!')}>
+					Componente de botão
+				</Button>
+			</View>
 			<TouchableOpacity
 				onPress={() => navigation.navigate('About' as never)}
 				className="m-4 rounded bg-green-500 p-4">
