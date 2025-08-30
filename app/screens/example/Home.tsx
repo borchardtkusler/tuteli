@@ -24,7 +24,8 @@ const Home = () => {
 				className="m-4 rounded bg-green-500 p-4">
 				<Text className="text-center text-white">Ir para sobre</Text>
 			</TouchableOpacity>
-			
+
+			{/* teste para o upload area */}
 			<UploadAreaWithList
 				style={{ maxHeight: 320, margin: 16 }}
 			/>
