@@ -1,6 +1,7 @@
 import React from "react";
 import { View, Text, TouchableOpacity, FlatList } from "react-native";
 import * as DocumentPicker from "expo-document-picker";
+import { FilePlus } from "lucide-react-native";
 
 type UploadedFile = {
   name: string;
@@ -31,17 +32,15 @@ export const UploadArea: React.FC<UploadAreaProps> = ({ files, onFilesChange }) 
     <TouchableOpacity
       onPress={handlePick}
       style={{
-        borderWidth: 2,
-        borderColor: "#aaa",
-        borderStyle: "dashed",
-        borderRadius: 8,
-        padding: 24,
         alignItems: "center",
-        marginBottom: 16,
+        justifyContent: "center",
+        paddingVertical: 24,
+        paddingHorizontal: 16,
       }}
+      activeOpacity={0.7}
     >
-      <Text style={{ fontSize: 32, marginBottom: 8 }}>⬆️</Text>
-      <Text style={{ color: "#888" }}>Adicionar arquivo</Text>
+      <FilePlus color="#888" size={40} />
+      <Text style={{ color: "#888", marginTop: 8 }}>Adicionar arquivo</Text>
     </TouchableOpacity>
   );
 };
@@ -59,8 +58,11 @@ export const UploadedFileList: React.FC<UploadedFileListProps> = ({ files, onRem
       <UploadedFileItem file={item} onRemove={() => onRemove(index)} />
     )}
     ListEmptyComponent={
-      <Text style={{ textAlign: "center", color: "#aaa" }}>Nenhum arquivo selecionado</Text>
+      <Text style={{ textAlign: "center", color: "#aaa", marginVertical: 8 }}>
+        Nenhum arquivo selecionado
+      </Text>
     }
+    style={{ maxHeight: 200 }}
   />
 );
 
@@ -106,7 +108,21 @@ export const UploadAreaWithList: React.FC = () => {
   };
 
   return (
-    <View>
+    <View
+      style={{
+        borderWidth: 2,
+        borderColor: "#aaa",
+        borderStyle: "dashed",
+        borderRadius: 12,
+        padding: 0,
+        margin: 16,
+        backgroundColor: "#fff",
+        minHeight: 120,
+        maxHeight: 320,
+        flexGrow: 1,
+        overflow: "hidden",
+      }}
+    >
       <UploadArea files={files} onFilesChange={handleFilesChange} />
       <UploadedFileList files={files} onRemove={handleRemove} />
     </View>
