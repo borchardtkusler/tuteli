@@ -98,7 +98,7 @@ export const UploadedFileItem: React.FC<UploadedFileItemProps> = ({ file, onRemo
   </View>
 );
 
-export const UploadAreaWithList: React.FC = () => {
+export const UploadAreaWithList: React.FC<{ style?: any; maxHeight?: number }> = ({ style, maxHeight = 320 }) => {
   const [files, setFiles] = React.useState<UploadedFile[]>([]);
 
   const handleFilesChange = (newFiles: UploadedFile[]) => setFiles(newFiles);
@@ -109,19 +109,22 @@ export const UploadAreaWithList: React.FC = () => {
 
   return (
     <View
-      style={{
-        borderWidth: 2,
-        borderColor: "#aaa",
-        borderStyle: "dashed",
-        borderRadius: 12,
-        padding: 0,
-        margin: 16,
-        backgroundColor: "#fff",
-        minHeight: 120,
-        maxHeight: 320,
-        flexGrow: 1,
-        overflow: "hidden",
-      }}
+      style={[
+        {
+          borderWidth: 2,
+          borderColor: "#aaa",
+          borderStyle: "dashed",
+          borderRadius: 12,
+          padding: 0,
+          margin: 16,
+          backgroundColor: "#fff",
+          minHeight: 120,
+          maxHeight: 320,
+          flexGrow: 1,
+          overflow: "hidden",
+        },
+        style,
+      ]}
     >
       <UploadArea files={files} onFilesChange={handleFilesChange} />
       <UploadedFileList files={files} onRemove={handleRemove} />
