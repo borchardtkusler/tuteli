@@ -11,6 +11,7 @@ import Navigation from './navigation';
 
 import { Provider as PaperProvider, MD3DarkTheme, MD3LightTheme } from 'react-native-paper';
 import { useFonts } from 'expo-font';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 export default function App() {
 	const colorScheme = useColorScheme();
@@ -41,8 +42,10 @@ export default function App() {
 	if (!fontsLoaded) return null;
 
 	return (
-		<PaperProvider theme={paperTheme}>
-			<Navigation theme={navTheme} />
-		</PaperProvider>
+		<SafeAreaProvider>
+			<PaperProvider theme={paperTheme}>
+				<Navigation theme={navTheme} />
+			</PaperProvider>
+		</SafeAreaProvider>
 	);
 }

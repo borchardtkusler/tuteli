@@ -5,9 +5,15 @@ import { createStackNavigator } from '@react-navigation/stack';
 import Home from '../screens/example/Home';
 import About from '../screens/example/About';
 
+import Chat from '../screens/Chat';
+
 /* Add screens to the navigator */
 const Stack = createStackNavigator({
+	screenOptions: {
+		headerShown: false
+	},
 	screens: {
+		Chat,
 		Home,
 		About,
 	},
