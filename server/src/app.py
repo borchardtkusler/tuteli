@@ -34,13 +34,11 @@ if os.getenv("FLASK_ENV") == "development":
     app.config.from_object(DevConfig)
 else:
     app.config.from_object(ProdConfig)
-    
-app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv(
+    app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv(
     "DATABASE_URL",
     app.config.get("SQLALCHEMY_DATABASE_URI", "sqlite:///dev.db")
 )
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
- 
 db.init_app(app)
 
 with app.app_context():
