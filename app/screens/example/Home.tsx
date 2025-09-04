@@ -2,12 +2,14 @@ import { View, Text, TouchableOpacity } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { Title } from 'components/ui/typography';
 import { Button } from 'components/ui/button/Button';
+import Header from 'components/ui/header/Header';
 
 const Home = () => {
 	const navigation = useNavigation();
 
 	return (
 		<View className="flex-1 bg-gray-100">
+			<Header title="Início" />
 			<Title className="m-4 text-center" size="lg" weight="bold">
 				Home Screen
 			</Title>
