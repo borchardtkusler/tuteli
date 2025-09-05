@@ -52,7 +52,6 @@ export function Button({
 	icon: LucideIcon,
 	className,
 	children,
-	style,
 	disabled,
 	loading,
 	onPress,
@@ -79,7 +78,6 @@ export function Button({
 							)
 						: undefined
 				}
-				style={style}
 				{...paperProps}>
 				<Body
 					className={buttonClasses}

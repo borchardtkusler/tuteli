@@ -1,7 +1,8 @@
-import { View, Text, TouchableOpacity } from 'react-native';
+import { View, TouchableOpacity } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { Title } from 'components/ui/typography';
-import { Button } from 'components/ui/button/Button';
+import { Button } from 'components/ui/button/Button'
+import { Text } from 'components/ui/text/Text';
 
 const Home = () => {
 	const navigation = useNavigation();
@@ -18,6 +19,12 @@ const Home = () => {
 				onPress={() => alert('Button Pressed!')}>
 				Componente de botão
 			</Button>
+			<Text className="m-4 text-center text-gray-700">
+				Este é um exemplo de tela inicial usando componentes personalizados.
+			</Text>
+			<Text className="m-4 text-center text-gray-700">
+				Clique no botão abaixo para navegar para a tela Sobre.
+			</Text>
 			<TouchableOpacity
 				onPress={() => navigation.navigate('About' as never)}
 				className="m-4 rounded bg-green-500 p-4">

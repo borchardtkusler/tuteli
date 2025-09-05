@@ -30,8 +30,8 @@ export function Subtitle({ weight, size, className, style, children, ...rest }: 
 	return (
 		<RNText
 			{...rest}
-			className={clsx(SIZE_CLASS[size], className)}
-			style={[{ fontFamily }, style]}>
+			className={clsx(SIZE_CLASS[size],{fontFamily}, className)}
+			>
 			{children}
 		</RNText>
 	);
