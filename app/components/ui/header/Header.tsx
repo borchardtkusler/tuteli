@@ -2,6 +2,7 @@ import React from "react";
 import { View, Text, TouchableOpacity, SafeAreaView } from "react-native";
 import { ArrowLeft } from "lucide-react-native";
 import { useNavigation } from "@react-navigation/native";
+import { Title } from "components/ui/typography/Title";
 
 type HeaderProps = {
   title: string;
@@ -24,12 +25,10 @@ const Header: React.FC<HeaderProps> = ({
     <SafeAreaView>
       <View
         style={{
-          marginTop: 30,
-          marginLeft: 10,
+          marginTop: 40,
+          marginLeft: 20,
           flexDirection: "row",
           alignItems: "center",
-          paddingHorizontal: 16,
-          paddingVertical: 12,
           backgroundColor: "transparent",
         }}
       >
@@ -38,17 +37,14 @@ const Header: React.FC<HeaderProps> = ({
             <ArrowLeft color={color} size={30} />
           </TouchableOpacity>
         )}
-        <Text
-          style={{
-            color: color,
-            fontSize: 24,
-            fontWeight: "bold",
-            flex: 1,
-          }}
+        <Title
+          size="lg"
+          weight="semibold"
+          style={{ color, flex: 1 }}
           numberOfLines={1}
         >
           {title}
-        </Text>
+        </Title>
       </View>
     </SafeAreaView>
   );
