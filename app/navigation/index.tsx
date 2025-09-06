@@ -11,6 +11,10 @@ const Stack = createStackNavigator({
 		Home,
 		About,
 	},
+	// Removing the react header
+  screenOptions: {
+	headerShown: false,
+  },
 });
 
 type RootNavigatorParamList = StaticParamList<typeof Stack>;
