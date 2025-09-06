@@ -38,11 +38,11 @@ const ROUNDED_BY_RADIUS: Record<Radius, string> = {
 
 const BG_BY_VARIANT: Record<Variant, string> = {
 	primary: 'bg-blue-300',
-	secondary: 'bg-neutral-100',
+	secondary: 'bg-neutrals-200',
 };
 const TEXT_BY_VARIANT: Record<Variant, string> = {
 	primary: 'text-white',
-	secondary: 'text-neutral-200',
+	secondary: 'text-neutrals-400',
 };
 
 export function Button({
