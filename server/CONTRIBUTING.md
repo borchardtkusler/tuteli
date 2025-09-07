@@ -30,7 +30,7 @@ Commits shall contain a brief description of what was implemented. This helps ma
 2. Create a Python virtual environment (version 3.11):
 
   ```bash
-  python3.11 -m venv venv
+  python3.13 -m venv venv
   source venv/bin/activate
   ```
 
