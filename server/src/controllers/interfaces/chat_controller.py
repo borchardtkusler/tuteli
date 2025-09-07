@@ -3,11 +3,11 @@ from typing import List, Optional
 
 class InterfaceChatController(ABC):
     @abstractmethod
-    def create_chat(self, message: str, ai_provider: str = "gemini"):
+    def create_chat(self):
         """Create a new chat."""
         pass
     
     @abstractmethod
-    def send_message(self, message: str, ai_provider: str = "gemini", context: str = None):
+    def send_message(self):
         """Send a message to AI."""
         pass

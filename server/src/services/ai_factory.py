@@ -47,6 +47,11 @@ class AIServiceFactory:
             return service_class(model_name=model_name, **kwargs)
         except Exception as e:
             raise Exception(f"Failed to create {provider} service: {str(e)}")
+
+    @classmethod
+    def get_service(cls, provider: str = None, model_name: str = None, **kwargs) -> InterfaceAIService:
+        """Backward-compatible alias for create_ai_service used by services."""
+        return cls.create_ai_service(provider=provider, model_name=model_name, **kwargs)
     
     @classmethod
     def register_provider(cls, name: str, service_class):

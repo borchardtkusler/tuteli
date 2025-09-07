@@ -10,13 +10,29 @@ class ChatController(InterfaceChatController):
     
     def _register_routes(self):
         """Register all routes for the chat controller."""
-        self.blueprint.add_url_rule('/users/<int:user_id>/chats', methods=['POST'], view_func=self.create_chat)
-        self.blueprint.add_url_rule('/<int:chat_id>/messages', methods=['POST'], view_func=self.send_message)
+        self.blueprint.add_url_rule('/create', methods=['POST'], view_func=self.create_chat)
+        self.blueprint.add_url_rule('/send_message', methods=['POST'], view_func=self.send_message)
     
     
-    def create_chat(self, message: str, ai_provider: str = "gemini"):
+    def create_chat(self):
         """Call the service layer to create a new chat."""
         try:
+            data = request.get_json()
+            if not data:
+                return jsonify({
+                    'success': False,
+                    'error': 'No JSON data provided'
+                }), 400
+            
+            message = data.get('message')
+            if not message:
+                return jsonify({
+                    'success': False,
+                    'error': 'Message is required'
+                }), 400
+            
+            ai_provider = data.get('ai_provider', 'gemini')
+            
             chat = self.chat_service.create_chat(message, ai_provider)
             return jsonify({
                 'success': True,
@@ -28,9 +44,26 @@ class ChatController(InterfaceChatController):
                 'error': str(e)
             }), 500
 
-    def send_message(self, message: str, ai_provider: str = "gemini", context: str = None):
+    def send_message(self):
         """Call the service layer to send a message including context."""
         try:
+            data = request.get_json()
+            if not data:
+                return jsonify({
+                    'success': False,
+                    'error': 'No JSON data provided'
+                }), 400
+            
+            message = data.get('message')
+            if not message:
+                return jsonify({
+                    'success': False,
+                    'error': 'Message is required'
+                }), 400
+            
+            ai_provider = data.get('ai_provider', 'gemini')
+            context = data.get('context')
+            
             response_message = self.chat_service.send_message(message, ai_provider, context)
             return jsonify({
                 'success': True,

@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
 from typing import Dict, Any, Optional, List
-from dataclasses import dataclass
+from dataclasses import dataclass, asdict
 
 @dataclass
 class AIMessage:
@@ -8,6 +8,9 @@ class AIMessage:
     role: str  # 'user', 'assistant', 'system'
     content: str
     timestamp: Optional[str] = None
+    
+    def to_dict(self) -> Dict[str, Any]:
+        return asdict(self)
 
 @dataclass
 class AIResponse:
@@ -16,6 +19,9 @@ class AIResponse:
     model: str
     usage: Optional[Dict[str, Any]] = None
     metadata: Optional[Dict[str, Any]] = None
+    
+    def to_dict(self) -> Dict[str, Any]:
+        return asdict(self)
 
 class InterfaceAIService(ABC):
     """Abstract interface for AI services"""

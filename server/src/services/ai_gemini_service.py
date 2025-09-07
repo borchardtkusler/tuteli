@@ -30,12 +30,10 @@ class GeminiAIService(InterfaceAIService):
                 system_prompt = "You are a creative assistant that helps with brainstorming and ideas."
             else:
                 system_prompt = "You are a helpful assistant."
-
-            contents = self._build_contents(message, system_prompt=system_prompt)
             
             response = self.client.models.generate_content(
                 model=self.model_name,
-                contents=contents
+                contents=message
             )
             
             response_text = response.text if hasattr(response, 'text') else str(response)
