@@ -117,7 +117,7 @@ export const UploadAreaWithList: React.FC<{ style?: any; maxHeight?: number }> =
           borderRadius: 12,
           padding: 0,
           margin: 16,
-          backgroundColor: "#fff",
+          backgroundColor: "transparent",
           minHeight: 120,
           maxHeight: 320,
           flexGrow: 1,
