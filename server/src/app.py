@@ -2,7 +2,6 @@ import os
 from src.utils.config.config import DevConfig, ProdConfig
 from flask import Flask
 from flask_cors import CORS
-from src.repositories.chat_repository import ChatRepository
 from src.services.chat_service import ChatService
 from src.controllers.chat_controller import ChatController
 from src.utils.shared.db.base import Base, db

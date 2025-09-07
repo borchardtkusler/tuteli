@@ -1,12 +1,8 @@
 from typing import List, Optional
 from src.services.interfaces.chat_service import InterfaceChatService
-from src.repositories.interfaces.chat_repository import InterfaceChatRepository
-from src.models.chat_model import Chat, Message
 from src.services.ai_factory import AIServiceFactory
 
 class ChatService(InterfaceChatService):
-    def __init__(self):
-    
     def create_chat(self, message: str, ai_provider: str = "gemini"):
         """Send the message to the desired AI provider. It's important to use this to create a Chat, 
         because it initializes the chat with the proper Prompt.

@@ -14,7 +14,7 @@ class ChatController(InterfaceChatController):
         self.blueprint.add_url_rule('/<int:chat_id>/messages', methods=['POST'], view_func=self.send_message)
     
     
-   def create_chat(self, message: str, ai_provider: str = "gemini"):
+    def create_chat(self, message: str, ai_provider: str = "gemini"):
         """Call the service layer to create a new chat."""
         try:
             chat = self.chat_service.create_chat(message, ai_provider)

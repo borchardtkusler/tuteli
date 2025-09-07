@@ -1,6 +1,5 @@
 from abc import ABC, abstractmethod
 from typing import List, Optional
-from src.models.chat_model import Chat, Message
 
 class InterfaceChatService(ABC):
     @abstractmethod
