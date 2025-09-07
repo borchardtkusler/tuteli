@@ -14,14 +14,10 @@ class ChatController(InterfaceChatController):
         self.blueprint.add_url_rule('/<int:chat_id>/messages', methods=['POST'], view_func=self.send_message)
     
     
-    def create_chat(self, user_id: int):
-        """Create a new chat."""
+   def create_chat(self, message: str, ai_provider: str = "gemini"):
+        """Call the service layer to create a new chat."""
         try:
-            data = request.get_json() or {}
-            title = data.get('title')
-            room_id = data.get('room_id')
-            
-            chat = self.chat_service.create_chat(user_id, title, room_id)
+            chat = self.chat_service.create_chat(message, ai_provider)
             return jsonify({
                 'success': True,
                 'data': chat.to_dict()
@@ -31,36 +27,14 @@ class ChatController(InterfaceChatController):
                 'success': False,
                 'error': str(e)
             }), 500
-    
-    def send_message(self, chat_id: int):
-        """Send a message to AI."""
+
+    def send_message(self, message: str, ai_provider: str = "gemini", context: str = None):
+        """Call the service layer to send a message including context."""
         try:
-            data = request.get_json()
-            if not data or 'message' not in data:
-                return jsonify({
-                    'success': False,
-                    'error': 'Message is required'
-                }), 400
-            
-            message = data['message']
-            ai_provider = data.get('ai_provider')
-            
-            # Check if chat exists
-            chat = self.chat_service.get_chat_by_id(chat_id)
-            if not chat:
-                return jsonify({
-                    'success': False,
-                    'error': 'Chat not found'
-                }), 404
-            
-            ai_message = self.chat_service.send_message(chat_id, message, ai_provider)
-            
+            response_message = self.chat_service.send_message(message, ai_provider, context)
             return jsonify({
                 'success': True,
-                'data': {
-                    'ai_message': ai_message.to_dict(),
-                    'chat_id': chat_id
-                }
+                'data': response_message.to_dict()
             }), 200
         except Exception as e:
             return jsonify({

@@ -21,28 +21,14 @@ class InterfaceAIService(ABC):
     """Abstract interface for AI services"""
     
     @abstractmethod
-    def send_message(self, message: str, conversation_history: List[AIMessage] = None) -> AIResponse:
+    def send_message(self, message: str, conversation_history: List[AIMessage] = None, system_prompt: str = None) -> AIResponse:
         """
         Send a message to the AI and get a response
         
         Args:
             message: The user message to send
             conversation_history: Previous messages in the conversation
-            
-        Returns:
-            AIResponse object containing the AI's response
-        """
-        pass
-    
-    @abstractmethod
-    def send_message_with_prompt(self, message: str, system_prompt: str, conversation_history: List[AIMessage] = None) -> AIResponse:
-        """
-        Send a message with a custom system prompt
-        
-        Args:
-            message: The user message to send
-            system_prompt: Custom system prompt to use
-            conversation_history: Previous messages in the conversation
+            system_prompt: Optional system prompt to use
             
         Returns:
             AIResponse object containing the AI's response

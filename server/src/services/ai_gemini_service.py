@@ -7,19 +7,31 @@ from src.services.interfaces.ai_service import InterfaceAIService, AIMessage, AI
 class GeminiAIService(InterfaceAIService):
     """Gemini AI service implementation"""
     
-    def __init__(self, model_name: str = "gemini-2.5-flash", api_key: Optional[str] = None):
+    def __init__(self, model_name: str = "gemini-2.5-flash"):
+        if model_name == "gemini":
+            model_name = "gemini-2.5-flash"
         self.model_name = model_name
-        self.api_key = api_key or os.environ.get("GEMINI_API_KEY")
+        self.api_key = os.environ.get("GEMINI_API_KEY")
         
         if not self.api_key:
             raise ValueError("GEMINI_API_KEY environment variable or api_key parameter is required")
         
         self.client = genai.Client(api_key=self.api_key)
-    
-    def send_message(self, message: str, conversation_history: List[AIMessage] = None) -> AIResponse:
-        """Send a message to Gemini AI"""
+
+    def create_chat(self, message: str, support_type: str = "summarize") -> AIResponse:
+        """Create a new chat with Gemini AI"""
         try:
-            contents = self._build_contents(message, conversation_history)
+            system_prompt = ""
+            if support_type == "summarize":
+                system_prompt = "You are a helpful assistant that summarizes text."
+            elif support_type == "code":
+                system_prompt = "You are a helpful assistant that writes and explains code."
+            elif support_type == "creative":
+                system_prompt = "You are a creative assistant that helps with brainstorming and ideas."
+            else:
+                system_prompt = "You are a helpful assistant."
+
+            contents = self._build_contents(message, system_prompt=system_prompt)
             
             response = self.client.models.generate_content(
                 model=self.model_name,
@@ -37,16 +49,10 @@ class GeminiAIService(InterfaceAIService):
         except Exception as e:
             raise Exception(f"Gemini AI request failed: {str(e)}")
     
-    def send_message_with_prompt(self, message: str, system_prompt: str, conversation_history: List[AIMessage] = None) -> AIResponse:
-        """Send a message with custom system prompt to Gemini AI"""
+    def send_message(self, message: str, context: str = None):
+        """Send a message to Gemini AI"""
         try:
-            # Add system prompt as the first message
-            messages = [AIMessage(role="system", content=system_prompt)]
-            if conversation_history:
-                messages.extend(conversation_history)
-            messages.append(AIMessage(role="user", content=message))
-            
-            contents = self._build_contents_from_messages(messages)
+            contents = self._build_contents(message, conversation_history, system_prompt)
             
             response = self.client.models.generate_content(
                 model=self.model_name,
@@ -59,11 +65,11 @@ class GeminiAIService(InterfaceAIService):
                 content=response_text,
                 model=self.model_name,
                 usage=self._extract_usage(response),
-                metadata={"provider": "gemini", "system_prompt": system_prompt}
+                metadata={"provider": "gemini"}
             )
         except Exception as e:
-            raise Exception(f"Gemini AI request with prompt failed: {str(e)}")
-    
+            raise Exception(f"Gemini AI request failed: {str(e)}")
+
     def get_model_name(self) -> str:
         """Get the model name"""
         return self.model_name
@@ -79,46 +85,6 @@ class GeminiAIService(InterfaceAIService):
             return True
         except:
             return False
-    
-    def _build_contents(self, message: str, conversation_history: List[AIMessage] = None) -> List[types.Content]:
-        """Build contents list for Gemini API"""
-        contents = []
-        
-        # Add conversation history
-        if conversation_history:
-            for msg in conversation_history:
-                role = "user" if msg.role in ["user", "system"] else "model"
-                contents.append(
-                    types.Content(
-                        role=role,
-                        parts=[types.Part.from_text(msg.content)]
-                    )
-                )
-        
-        # Add current message
-        contents.append(
-            types.Content(
-                role="user",
-                parts=[types.Part.from_text(message)]
-            )
-        )
-        
-        return contents
-    
-    def _build_contents_from_messages(self, messages: List[AIMessage]) -> List[types.Content]:
-        """Build contents from AIMessage list"""
-        contents = []
-        
-        for msg in messages:
-            role = "user" if msg.role in ["user", "system"] else "model"
-            contents.append(
-                types.Content(
-                    role=role,
-                    parts=[types.Part.from_text(msg.content)]
-                )
-            )
-        
-        return contents
     
     def _extract_usage(self, response) -> Optional[Dict[str, Any]]:
         """Extract usage information from response"""

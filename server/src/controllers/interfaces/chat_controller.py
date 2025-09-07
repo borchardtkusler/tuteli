@@ -4,11 +4,11 @@ from src.models.chat_model import Chat, Message
 
 class InterfaceChatController(ABC):
     @abstractmethod
-    def create_chat(self, user_id: int, title: str = None, room_id: int = None):
+    def create_chat(self, message: str, ai_provider: str = "gemini"):
         """Create a new chat."""
         pass
     
     @abstractmethod
-    def send_message(self, chat_id: int, message: str, ai_provider: str = None):
+    def send_message(self, message: str, ai_provider: str = "gemini", context: str = None):
         """Send a message to AI."""
         pass
