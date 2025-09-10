@@ -21,11 +21,18 @@ const Home = () => {
 				</Button>
 			</View>
 			<TouchableOpacity
-				onPress={() => navigation.navigate('About' as never)}
-				className="m-4 rounded bg-green-500 p-4">
-				<Text className="text-center text-white">Ir para sobre</Text>
-			</TouchableOpacity>
-		</View>
+					onPress={() => navigation.navigate('About' as never)}
+						className="m-4 rounded bg-green-500 p-4">
+						<Text className="text-center text-white">Ir para sobre</Text>
+						</TouchableOpacity>
+		
+		      {/* Botão para testar o Onboarding */}
+      		<TouchableOpacity
+        			onPress={() => navigation.navigate('Onboarding' as never)}
+        				className="m-4 rounded bg-blue-500 p-4"
+      					><Text className="text-center text-white"> Onboarding</Text>
+      						</TouchableOpacity>
+    						</View>
 	);
 };
 
