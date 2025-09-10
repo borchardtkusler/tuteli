@@ -8,6 +8,7 @@ import 'react-native-gesture-handler';
 import './styles/nativewind-interop';
 
 import Navigation from './navigation';
+import { useDbMigration } from './database';
 
 import { Provider as PaperProvider, MD3DarkTheme, MD3LightTheme } from 'react-native-paper';
 import { useFonts } from 'expo-font';
@@ -37,6 +38,16 @@ export default function App() {
 		'HindMadurai-SemiBold': require('./assets/fonts/HindMadurai-SemiBold.ttf'),
 		'HindMadurai-Bold': require('./assets/fonts/HindMadurai-Bold.ttf'),
 	});
+
+	const { success: migrationSuccess, error: migrationError } = useDbMigration();
+	
+	if (migrationError) {
+	  console.error('Database migration failed:', migrationError);
+	}
+	
+	if (migrationSuccess) {
+	  console.log('Database migration completed successfully');
+	}
 
 	if (!fontsLoaded) return null;
 
