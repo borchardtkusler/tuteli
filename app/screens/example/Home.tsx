@@ -1,28 +1,38 @@
-import { View, Text, TouchableOpacity } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
-import { Title } from 'components/ui/typography';
-import { Button } from 'components/ui/button/Button';
+import { View, FlatList, ListRenderItem } from 'react-native';
+import { ShortcutCard, ShortcutItem } from 'components/ui/chat/ShortcutCard';
+
+const shortcuts: ShortcutItem[] = [
+	{
+		title: "Resumo Simples",
+		subtitle: "Um resumo com linguagem simples do seu material",
+		onPress: () => console.log("Resumo Simples")
+	},
+	{
+		title: "Mapa Mental",
+		subtitle: "Um mapa mental personalizado baseado em seu material",
+		onPress: () => console.log("Mapa Mental")
+	},
+];
 
 const Home = () => {
-	const navigation = useNavigation();
+	const renderItem: ListRenderItem<ShortcutItem> = ({ item }) => (
+		<View className="mr-3">
+			<ShortcutCard title={item.title} subtitle={item.subtitle} onPress={item.onPress} />
+		</View>
+	);
 
 	return (
 		<View className="flex-1 bg-gray-100">
-			<Title className="m-4 text-center" size="lg" weight="bold">
-				Home Screen
-			</Title>
-			<Button
-				radius={8}
-				size="md"
-				variant="primary"
-				onPress={() => alert('Button Pressed!')}>
-				Componente de botão
-			</Button>
-			<TouchableOpacity
-				onPress={() => navigation.navigate('About' as never)}
-				className="m-4 rounded bg-green-500 p-4">
-				<Text className="text-center text-white">Ir para sobre</Text>
-			</TouchableOpacity>
+			<View className="px-4 py-2">
+				<FlatList
+					data={shortcuts}
+					keyExtractor={(_, index) => index.toString()}
+					renderItem={renderItem}
+					horizontal
+					showsHorizontalScrollIndicator={false}
+					contentContainerStyle={{ padding: 16 }}
+				/>
+			</View>
 		</View>
 	);
 };
