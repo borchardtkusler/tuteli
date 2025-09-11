@@ -9,6 +9,7 @@ import { useNavigation } from '@react-navigation/native';
 
 import { Title } from 'components/ui/typography';
 import { Button } from 'components/ui/button/Button';
+import { UploadAreaWithList } from 'components/uploadArea/UploadArea';
 import Header from 'components/ui/header/Header';
 import { ShortcutCard, ShortcutItem } from 'components/ui/chat/ShortcutCard';
 
@@ -51,6 +52,11 @@ const Home = () => {
 				className="m-4 rounded bg-green-500 p-4">
 				<Text className="text-center text-white">Ir para sobre</Text>
 			</TouchableOpacity>
+
+			{/* teste para o upload area */}
+			<UploadAreaWithList
+				style={{ maxHeight: 320, margin: 16 }}
+			/>
 			<View className="px-4 py-2">
 				<FlatList
 					data={shortcuts}
