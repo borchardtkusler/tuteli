@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
 	View,
 	Text,
@@ -6,12 +7,14 @@ import {
 	ListRenderItem
 } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import { SendHorizontal } from 'lucide-react-native';
 
 import { Title } from 'components/ui/typography';
 import { Button } from 'components/ui/button/Button';
 import { UploadAreaWithList } from 'components/uploadArea/UploadArea';
 import Header from 'components/ui/header/Header';
 import { ShortcutCard, ShortcutItem } from 'components/ui/chat/ShortcutCard';
+import { TextInputField } from 'components/ui/form/TextInputField';
 
 const shortcuts: ShortcutItem[] = [
 	{
@@ -28,6 +31,7 @@ const shortcuts: ShortcutItem[] = [
 
 const Home = () => {
 	const navigation = useNavigation();
+	const [name, setName] = useState('');
 	const renderItem: ListRenderItem<ShortcutItem> = ({ item }) => (
 		<View className="mr-3">
 			<ShortcutCard title={item.title} subtitle={item.subtitle} onPress={item.onPress} />
@@ -67,6 +71,17 @@ const Home = () => {
 					contentContainerStyle={{ padding: 16 }}
 				/>
 			</View>
+			<TextInputField
+				label="Nome"
+				placeholder="Digite seu nome"
+				value={name}
+				onChange={setName}
+				rounded
+				icon={SendHorizontal}
+				onIconPress={() => {
+					setName('');
+				}}
+			/>
 		</View>
 	);
 };
