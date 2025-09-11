@@ -5,6 +5,10 @@ instance/
 node_modules/
 .env
 
+.DS_Store
+*.pyc
+*.pyo
+
 # Venv
 venv/
 

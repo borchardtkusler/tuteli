@@ -1,4 +1,5 @@
 import os
+from src.utils.prompt.gemini import summarize_prompt
 from typing import List, Optional, Dict, Any
 from google import genai
 from google.genai import types
@@ -20,32 +21,26 @@ class GeminiAIService(InterfaceAIService):
 
     def create_chat(self, message: str, support_type: str = "summarize") -> AIResponse:
         """Create a new chat with Gemini AI"""
-        try:
-            system_prompt = ""
-            if support_type == "summarize":
-                system_prompt = "You are a helpful assistant that summarizes text."
-            elif support_type == "code":
-                system_prompt = "You are a helpful assistant that writes and explains code."
-            elif support_type == "creative":
-                system_prompt = "You are a creative assistant that helps with brainstorming and ideas."
-            else:
-                system_prompt = "You are a helpful assistant."
-            
-            response = self.client.models.generate_content(
-                model=self.model_name,
-                contents=message
-            )
-            
-            response_text = response.text if hasattr(response, 'text') else str(response)
-            
-            return AIResponse(
-                content=response_text,
-                model=self.model_name,
-                usage=self._extract_usage(response),
-                metadata={"provider": "gemini"}
-            )
-        except Exception as e:
-            raise Exception(f"Gemini AI request failed: {str(e)}")
+        # try:
+        if support_type == "summarize":
+            message = summarize_prompt.prompt_create_chat(message)
+            print("Prompt for summarize:", message)
+        
+        response = self.client.models.generate_content(
+            model=self.model_name,
+            contents=message
+        )
+        
+        response_text = response.text if hasattr(response, 'text') else str(response)
+        
+        return AIResponse(
+            content=response_text,
+            model=self.model_name,
+            usage=self._extract_usage(response),
+            metadata={"provider": "gemini"}
+        )
+        # except Exception as e:
+        #     raise Exception(f"Gemini AI request failed: {str(e)}")
     
     def send_message(self, message: str, context: str = None):
         """Send a message to Gemini AI"""
