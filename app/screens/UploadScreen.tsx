@@ -39,10 +39,9 @@ export default function UploadScreen() {
 
   const handleStartChat = () => {
     if (validateForm()) {
-      // Aqui você pode implementar a lógica para iniciar o chat
+
       console.log('Iniciando chat:', { chatName: chatName.trim(), files });
-      // Por exemplo: router.push(`/chat/${chatName.trim()}`);
-      Alert.alert('Sucesso', 'Chat iniciado com sucesso!');
+           Alert.alert('Sucesso', 'Chat iniciado com sucesso!');
     }
   };
 
