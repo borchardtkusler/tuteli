@@ -1,4 +1,15 @@
-import { View, FlatList, ListRenderItem } from 'react-native';
+import {
+	View,
+	Text,
+	TouchableOpacity,
+	FlatList,
+	ListRenderItem
+} from 'react-native';
+import { useNavigation } from '@react-navigation/native';
+
+import { Title } from 'components/ui/typography';
+import { Button } from 'components/ui/button/Button';
+import Header from 'components/ui/header/Header';
 import { ShortcutCard, ShortcutItem } from 'components/ui/chat/ShortcutCard';
 
 const shortcuts: ShortcutItem[] = [
@@ -15,6 +26,7 @@ const shortcuts: ShortcutItem[] = [
 ];
 
 const Home = () => {
+	const navigation = useNavigation();
 	const renderItem: ListRenderItem<ShortcutItem> = ({ item }) => (
 		<View className="mr-3">
 			<ShortcutCard title={item.title} subtitle={item.subtitle} onPress={item.onPress} />
@@ -23,6 +35,22 @@ const Home = () => {
 
 	return (
 		<View className="flex-1 bg-gray-100">
+			<Header title="Início" />
+			<Title className="m-4 text-center" size="lg" weight="bold">
+				Home Screen
+			</Title>
+			<Button
+				radius={8}
+				size="md"
+				variant="primary"
+				onPress={() => alert('Button Pressed!')}>
+				Componente de botão
+			</Button>
+			<TouchableOpacity
+				onPress={() => navigation.navigate('About' as never)}
+				className="m-4 rounded bg-green-500 p-4">
+				<Text className="text-center text-white">Ir para sobre</Text>
+			</TouchableOpacity>
 			<View className="px-4 py-2">
 				<FlatList
 					data={shortcuts}
