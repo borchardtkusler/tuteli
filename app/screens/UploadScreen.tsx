@@ -1,14 +1,14 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { View, ScrollView, Alert } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useRouter } from 'expo-router';
+import { useNavigation } from '@react-navigation/native';
 import { Title } from '../components/ui/typography';
-import { TextInputField } from '../components/ui/input/TextInputField';
+import { TextInputField } from '../components/ui/form/TextInputField';
 import { UploadAreaWithList, UploadedFile } from '../components/uploadArea/UploadArea';
 import { Button } from '../components/ui/button/Button';
 
 export default function UploadScreen() {
-  const router = useRouter();
+  const router = useNavigation();
   const [chatName, setChatName] = useState('');
   const [files, setFiles] = useState<UploadedFile[]>([]);
   const [chatNameError, setChatNameError] = useState('');
@@ -34,7 +34,7 @@ export default function UploadScreen() {
   };
 
   const handleCancel = () => {
-    router.back(); // Volta para a tela de pastas
+    router.goBack(); // Volta para a tela de pastas
   };
 
   const handleStartChat = () => {
@@ -59,7 +59,7 @@ export default function UploadScreen() {
             label="Nome do Chat *"
             placeholder="Digite o nome do chat"
             value={chatName}
-            onChangeText={setChatName}
+            onChange={setChatName}
             error={chatNameError}
             className="mb-4"
           />

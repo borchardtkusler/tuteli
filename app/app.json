@@ -10,8 +10,7 @@
       "tsconfigPaths": true
     },
     "plugins": [
-      "expo-font",
-      "expo-router"
+      "expo-font"
     ],
     "orientation": "portrait",
     "icon": "./assets/icon.png",
