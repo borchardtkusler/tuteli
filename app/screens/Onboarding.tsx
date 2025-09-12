@@ -1,156 +1,157 @@
-import { Button } from 'components/ui/button/Button';
-import { ArrowLeft, Book, ChevronRight, Gamepad2, MessageSquare } from 'lucide-react-native';
-import { useState } from 'react';
-import { View, Text, Image, ImageBackground, } from 'react-native';
-import { Gesture, GestureDetector } from 'react-native-gesture-handler';	
-import { styles } from './styles';
 import { useNavigation } from '@react-navigation/native';
-
-
+import { Button } from 'components/ui/button/Button';
+import { Body, Title } from 'components/ui/typography';
+import { Book, ChevronRight, Gamepad2, MessageSquare } from 'lucide-react-native';
+import { useState } from 'react';
+import { Image, Text, View } from 'react-native';
 
 const Logo = require('../assets/logo.png');
-const Background = require('../assets/background-light.png');
 
 interface Stepper {
 	icon: React.ReactNode;
-	title: string;
-	description: string;
+	title: React.ReactNode;
+	description: React.ReactNode;
 	button: React.ReactNode;
-	
 }
+
 const Onboarding = () => {
 	const navigation = useNavigation();
 	const [currentStep, setCurrentStep] = useState(0);
 
 	const handleNext = () => {
-		if (currentStep < stepper.length - 1) {
-			setCurrentStep(currentStep + 1);
-		} else {
-			// navigation.navigate('Home'); // Exemplo de navegação
-			console.log('Onboarding finalizado');
-		}
-	};
-	const handlePrevious = () => {
-		if (currentStep > 0) {
-			setCurrentStep(currentStep - 1);
-		}
+		if (currentStep < stepper.length - 1) setCurrentStep((s) => s + 1);
+		else console.log('Onboarding finalizado');
 	};
 
-	// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	const stepper: Stepper[] = [
 		{
-			// Logo (png ou svg)
-			icon: 
-				<Image 
-					source={Logo} 
-					style={{ width: 171, height: 171, resizeMode: 'contain' }} 
-				/>,
-			title: 'Bem-vindo ao Tuteli!',
-			description: 'Seu assistente de aprendizado personalizado.',
+			icon: <Image source={Logo} className="h-48 w-48" />,
+			title: (
+				<Title size="lg" weight="bold" className="text-center">
+					Bem-vindo ao Tuteli!
+				</Title>
+			),
+			description: (
+				<Body size="lg" weight="regular">
+					Seu assistente de aprendizado personalizado.
+				</Body>
+			),
 			button: (
-				<Button 
-					radius={8}
-					size="lg"
-					variant="primary"
-					onPress={handleNext}>
+				<Button radius={8} size="lg" variant="primary" onPress={handleNext}>
 					Começar
 				</Button>
 			),
 		},
 		{
-			// Book icon
-			icon: <Book size={128} strokeWidth={1.5} color="#3747b3ff" />,
-			title: 'Transformamos seus materiais',
-			description: 'Converta PDFs e imagens em conteúdo fácil de entender.',
-			button: (
-				<Button 
-					radius={8}
-					size="md"
-					variant="primary"
-					onPress={handleNext}>
-					<View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-						<Text style={{ color: 'white', fontWeight: '600' }}>Próximo</Text>
-						<ChevronRight size={20} color="white" />
-					</View>
-				</Button> 
+			icon: <Book size={128} strokeWidth={1.5} color="#3891A6" />,
+			title: (
+				<Title size="md" weight="semibold" className="text-center">
+					Transformamos seus materiais
+				</Title>
 			),
-		},
-		{
-			// Videogame controller
-			icon: <Gamepad2 size={128} strokeWidth={1.5} color="#3b82f6" />,
-			title: 'Aprenda jogando',
-			description:
-				'Quizzes e jogos interativos para fixar o conhecimento de forma divertida.',
+			description: (
+				<Body size="md" weight="regular">
+					Converta PDFs e imagens em conteúdo fácil de entender.
+				</Body>
+			),
 			button: (
-				<Button 
-					radius={8}
-					size="md"
-					variant="primary"
-					onPress={handleNext}>
-					<View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-						<Text style={{ color: 'white', fontWeight: '600' }}>Próximo</Text>
+				<Button radius={8} size="lg" variant="primary" onPress={handleNext}>
+					<View className="flex-row items-center gap-2">
+						<Text className="font-semibold text-white">
+							Próximo
+						</Text>
 						<ChevronRight size={20} color="white" />
 					</View>
 				</Button>
 			),
 		},
 		{
-			// Chatbox
-			icon: <MessageSquare size={60} strokeWidth={1.5} color="#3b82f6" />,
-			title: 'Converse com a IA',
-			description:
-				'Nossa tutora virtual está sempre disponível para tirar dúvidas e ajudar você.',
+			icon: <Gamepad2 size={128} strokeWidth={1.5} color="#3891A6" />,
+			title: (
+				<Title size="md" weight="semibold" className="text-center">
+					Aprenda jogando
+				</Title>
+			),
+			description: (
+				<Body size="md" weight="regular">
+					Quizzes e jogos interativos para fixar o conhecimento de
+					forma divertida.
+				</Body>
+			),
+
 			button: (
-				<Button 
+				<Button radius={8} size="lg" variant="primary" onPress={handleNext}>
+					<View className="flex-row items-center gap-2">
+						<Text className="font-semibold text-white">
+							Próximo
+						</Text>
+						<ChevronRight size={20} color="white" />
+					</View>
+				</Button>
+			),
+		},
+		{
+			icon: <MessageSquare size={128} strokeWidth={1.5} color="#3891A6" />,
+			title: (
+				<Title size="md" weight="semibold" className="text-center">
+					Converse com a IA
+				</Title>
+			),
+			description: (
+				<Body size="md" weight="regular">
+					Nossa tutora virtual está sempre disponível para tirar
+					dúvidas e ajudar você.
+				</Body>
+			),
+			button: (
+				<Button
 					radius={8}
 					size="md"
 					variant="primary"
 					onPress={() => navigation.navigate('Home' as never)}>
-					Vamos Conversar!
-				</Button> 
+					Vamos começar!
+				</Button>
 			),
 		},
 	];
 
 	const { icon, title, description, button } = stepper[currentStep];
 
-	const renderPaginationDots = () => {
-   		return (
-      		<View style={styles.paginationContainer}>
-       			 {stepper.map((_, index) => (
-          		<View key={index} 
-				style={[styles.dot, index === currentStep ? styles.activeDot : styles.inactiveDot]} />
-        ))}
-      </View>
-    )
-  }
-  // GestureDetector para deslizar
-		  const panGesture = Gesture.Pan()
-    		.onEnd((event) => {
-      			const { translationX } = event;
-     			 if (translationX > 50) {
-        			handlePrevious();
-      } else if (translationX < -50) {
-        	handleNext();
-      }
-});
+	const renderPaginationDots = () => (
+		<View className="flex-row items-center justify-center">
+			{stepper.map((_, index) => (
+				<View
+					key={index}
+					className={`mx-1 h-4 w-4 rounded-full ${
+						index === currentStep
+							? 'bg-blue-300'
+							: 'bg-gray-400'
+					}`}
+				/>
+			))}
+		</View>
+	);
 
-  return (
-    <ImageBackground source={Background} style={{ flex: 1 }} resizeMode="cover">
-      <GestureDetector gesture={panGesture}>
-        <View style={styles.container}>
-          <View style={styles.content}>
-            <View style={styles.iconContainer}>{icon}</View>
-            <Text style={styles.title}>{title}</Text>
-            <Text style={styles.description}>{description}</Text>
-            {currentStep > 0 && renderPaginationDots()}
-            <View style={styles.buttonContainer}>{button}</View>
-          </View>
-        </View>
-      </GestureDetector>
-    </ImageBackground>
- 
-);
+	return (
+		<View className="flex-1 items-center justify-center">
+			<View className="flex w-full max-w-md flex-col items-center justify-center gap-14 px-8">
+				<View className="flex flex-col items-center justify-center gap-4">
+					{icon}
+					{title}
+				</View>
+
+				<Text className="px-4 text-center text-base leading-6 text-gray-600">
+					{description}
+				</Text>
+
+				<View className="flex w-full flex-col gap-6">
+					{currentStep > 0 && renderPaginationDots()}
+
+					{button}
+				</View>
+			</View>
+		</View>
+	);
 };
 
 export default Onboarding;

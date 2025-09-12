@@ -31,7 +31,7 @@ export function Title({ weight, size, className, style, children, ...rest }: Pro
 	return (
 		<RNText
 			{...rest}
-			className={clsx(SIZE_CLASS[size], className)}
+			className={clsx(SIZE_CLASS[size], 'text-blue-400', className)}
 			style={[{ fontFamily }, style]}>
 			{children}
 		</RNText>
