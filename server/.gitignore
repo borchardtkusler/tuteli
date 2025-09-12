@@ -49,3 +49,7 @@ override.tf.json
 # Ignore CLI configuration files
 .terraformrc
 terraform.rc
+# Local dev (do not commit)
+server/.env
+server/dev.db
+*.db

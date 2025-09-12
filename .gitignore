@@ -1,0 +1,6 @@
+
+# Local dev (submodule)
+server/.env
+server/dev.db
+*.db
+**/__pycache__/

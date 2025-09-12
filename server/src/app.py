@@ -15,6 +15,9 @@ from src.models.building_model import Building
 from src.models.room_model import Room
 from src.models.user_model import User
 from src.utils.shared.db.base import Base, db
+from dotenv import load_dotenv
+
+load_dotenv()
 
 app = Flask(__name__)
 
@@ -31,7 +34,11 @@ if os.getenv("FLASK_ENV") == "development":
     app.config.from_object(DevConfig)
 else:
     app.config.from_object(ProdConfig)
- 
+    app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv(
+    "DATABASE_URL",
+    app.config.get("SQLALCHEMY_DATABASE_URI", "sqlite:///dev.db")
+)
+app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 db.init_app(app)
 
 with app.app_context():
