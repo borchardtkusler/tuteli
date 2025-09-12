@@ -32,7 +32,7 @@ const Onboarding = () => {
 				</Title>
 			),
 			description: (
-				<Body size="lg" weight="regular">
+				<Body size="lg" weight="regular" className="text-center">
 					Seu assistente de aprendizado personalizado.
 				</Body>
 			),
@@ -50,7 +50,7 @@ const Onboarding = () => {
 				</Title>
 			),
 			description: (
-				<Body size="md" weight="regular">
+				<Body size="md" weight="regular" className="text-center">
 					Converta PDFs e imagens em conteúdo fácil de entender.
 				</Body>
 			),
@@ -73,7 +73,7 @@ const Onboarding = () => {
 				</Title>
 			),
 			description: (
-				<Body size="md" weight="regular">
+				<Body size="md" weight="regular" className="text-center">
 					Quizzes e jogos interativos para fixar o conhecimento de
 					forma divertida.
 				</Body>
@@ -98,7 +98,7 @@ const Onboarding = () => {
 				</Title>
 			),
 			description: (
-				<Body size="md" weight="regular">
+				<Body size="md" weight="regular" className="text-center">
 					Nossa tutora virtual está sempre disponível para tirar
 					dúvidas e ajudar você.
 				</Body>
@@ -140,9 +140,7 @@ const Onboarding = () => {
 					{title}
 				</View>
 
-				<Text className="px-4 text-center text-base leading-6 text-gray-600">
-					{description}
-				</Text>
+				{description}
 
 				<View className="flex w-full flex-col gap-6">
 					{currentStep > 0 && renderPaginationDots()}
