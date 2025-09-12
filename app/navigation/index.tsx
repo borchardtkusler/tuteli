@@ -21,6 +21,10 @@ const Stack = createStackNavigator({
 		headerStyle: { backgroundColor: 'transparent' },
 		cardStyle: { backgroundColor: 'transparent' },
 	},
+	// Removing the react header
+  screenOptions: {
+	headerShown: false,
+  },
 });
 
 type RootNavigatorParamList = StaticParamList<typeof Stack>;
