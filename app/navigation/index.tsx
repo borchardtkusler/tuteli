@@ -4,22 +4,16 @@ import { useFonts } from 'expo-font';
 import { View, Text } from 'react-native';
 
 /* Import screens' components here */
-import Home from '../screens/example/Home';
-import About from '../screens/example/About';
 import Onboarding from '../screens/Onboarding';
-
+import Upload from '../screens/Upload';
 import Chat from '../screens/Chat';
 
 /* Add screens to the navigator */
 const Stack = createStackNavigator({
-	screenOptions: {
-		headerShown: false
-	},
 	screens: {
-		Chat,
-		Home,
-		About,
 		Onboarding,
+		Upload,
+		Chat,
 	},
 	initialRouteName: 'Onboarding',
 	screenOptions: {
