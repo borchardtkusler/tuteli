@@ -1,9 +1,11 @@
-import { useNavigation } from '@react-navigation/native';
-import { Button } from 'components/ui/button/Button';
-import { Body, Title } from 'components/ui/typography';
-import { Book, ChevronRight, Gamepad2, MessageSquare } from 'lucide-react-native';
 import { useState } from 'react';
 import { Image, Text, View } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
+import { Book, ChevronRight, Gamepad2, MessageSquare } from 'lucide-react-native';
+
+import { Button } from 'components/ui/button/Button';
+import { Body, Title } from 'components/ui/typography';
+import { DefaultBackground } from 'components/background/DefaultBackground';
 
 const Logo = require('../assets/logo.png');
 
@@ -133,22 +135,24 @@ const Onboarding = () => {
 	);
 
 	return (
-		<View className="flex-1 items-center justify-center">
-			<View className="flex w-full max-w-md flex-col items-center justify-center gap-14 px-8">
-				<View className="flex flex-col items-center justify-center gap-4">
-					{icon}
-					{title}
-				</View>
+		<DefaultBackground>
+			<View className="flex-1 items-center justify-center">
+				<View className="flex w-full max-w-md flex-col items-center justify-center gap-14 px-8">
+					<View className="flex flex-col items-center justify-center gap-4">
+						{icon}
+						{title}
+					</View>
 
-				{description}
+					{description}
 
-				<View className="flex w-full flex-col gap-6">
-					{currentStep > 0 && renderPaginationDots()}
+					<View className="flex w-full flex-col gap-6">
+						{currentStep > 0 && renderPaginationDots()}
 
-					{button}
+						{button}
+					</View>
 				</View>
 			</View>
-		</View>
+		</DefaultBackground>
 	);
 };
 

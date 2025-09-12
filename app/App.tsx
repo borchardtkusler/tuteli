@@ -1,6 +1,6 @@
 import './global.css';
 
-import { ImageBackground, useColorScheme } from 'react-native';
+import { useColorScheme } from 'react-native';
 
 import 'react-native-gesture-handler';
 import './styles/nativewind-interop';
@@ -35,12 +35,7 @@ export default function App() {
 
 	return (
 		<PaperProvider theme={paperTheme}>
-			<ImageBackground
-				source={require('./assets/background-light.png')}
-				className="flex-1"
-				resizeMode="cover">
-				<Navigation />
-			</ImageBackground>
+			<Navigation />
 		</PaperProvider>
 	);
 }

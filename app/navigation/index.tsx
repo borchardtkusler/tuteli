@@ -15,11 +15,9 @@ const Stack = createStackNavigator({
 		About,
 		Onboarding,
 	},
-	//	initialRouteName: 'Onboarding',
+	initialRouteName: 'Onboarding',
 	screenOptions: {
-		contentStyle: { backgroundColor: 'transparent' },
-		headerShown: false,
-		cardStyle: { backgroundColor: 'transparent' },
+		headerShown: false
 	},
 });
 
