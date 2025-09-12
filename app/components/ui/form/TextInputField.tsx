@@ -3,11 +3,15 @@ import { View, Text } from 'react-native';
 import { TextInput } from 'react-native-paper';
 import type { LucideIcon } from 'lucide-react-native';
 
+import { Body } from '../typography/Body';
+
 type Props = {
 	value: string;
 	onChange: (text: string) => void;
 	label?: string;
 	placeholder?: string;
+	error?: string;
+	className?: string;
 	keyboardType?: React.ComponentProps<typeof TextInput>['keyboardType'];
 	rounded?: boolean;
 	icon?: LucideIcon;
@@ -19,14 +23,20 @@ const TextInputField = ({
 	value,
 	onChange,
 	placeholder,
+	error,
+	className,
 	keyboardType = 'default',
 	rounded = false,
 	icon: Icon,
 	onIconPress
 }: Props) => {
 	return (
-		<View className="mx-4">
-			<Text className="mb-4 text-lg font-semibold text-[#2F3640]">{label}</Text>
+		<View className={className}>
+			{label && (
+				<Body size="sm" weight="medium" className="mb-2 text-neutral-700">
+					{label}
+				</Body>
+			)}
 			<TextInput
 				mode="outlined"
 				value={value}
@@ -49,6 +59,11 @@ const TextInputField = ({
 					) : undefined
 				}
 			/>
+			{error && (
+				<Body size="xs" weight="regular" className="mt-1 text-red-500">
+					{error}
+				</Body>
+			)}
 		</View>
 	);
 };

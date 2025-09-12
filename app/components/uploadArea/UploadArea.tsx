@@ -40,7 +40,7 @@ export const UploadArea: React.FC<UploadAreaProps> = ({ files, onFilesChange }) 
       activeOpacity={0.7}
     >
       <FilePlus color="#888" size={40} />
-      <Text style={{ color: "#888", marginTop: 8 }}>Adicionar arquivo</Text>
+      <Text style={{ color: "#888", marginTop: 8 }}>Adicionar Arquivo</Text>
     </TouchableOpacity>
   );
 };
@@ -98,13 +98,21 @@ export const UploadedFileItem: React.FC<UploadedFileItemProps> = ({ file, onRemo
   </View>
 );
 
-export const UploadAreaWithList: React.FC<{ style?: any; maxHeight?: number }> = ({ style, maxHeight = 320 }) => {
-  const [files, setFiles] = React.useState<UploadedFile[]>([]);
+export const UploadAreaWithList: React.FC<{
+  style?: any;
+  maxHeight?: number;
+  files?: UploadedFile[];
+  onFilesChange?: (files: UploadedFile[]) => void;
+}> = ({ style, maxHeight = 320, files: externalFiles, onFilesChange: externalOnFilesChange }) => {
+  const [internalFiles, setInternalFiles] = React.useState<UploadedFile[]>([]);
+
+  const files = externalFiles ?? internalFiles;
+  const setFiles = externalOnFilesChange ?? setInternalFiles;
 
   const handleFilesChange = (newFiles: UploadedFile[]) => setFiles(newFiles);
 
   const handleRemove = (idx: number) => {
-    setFiles(files => files.filter((_, i) => i !== idx));
+    setFiles(files.filter((_, i) => i !== idx));
   };
 
   return (
@@ -131,3 +139,6 @@ export const UploadAreaWithList: React.FC<{ style?: any; maxHeight?: number }> =
     </View>
   );
 };
+
+// Export the UploadedFile type for use in other components
+export type { UploadedFile };
