@@ -10,7 +10,7 @@ export interface Message {
 }
 
 export interface MessageWithFiles extends Message {
-  files: any[]; // Use any[] to avoid circular import
+  files: any[]; 
 }
 
 export interface CreateMessageData {

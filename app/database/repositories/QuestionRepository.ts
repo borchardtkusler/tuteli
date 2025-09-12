@@ -5,6 +5,11 @@ import { Question, CreateQuestionData, UpdateQuestionData } from '../models/Ques
 export class QuestionRepository extends BaseRepository<Question, CreateQuestionData, UpdateQuestionData> {
   protected table = questions;
 
+  /**
+   * return questions by quiz id
+   * @param quizId 
+   * @returns 
+   */
   async findByQuizId(quizId: string): Promise<Question[]> {
     return this.findMany({ quizId } as Partial<Question>);
   }

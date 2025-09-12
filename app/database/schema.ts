@@ -69,14 +69,13 @@ export const flashcards = sqliteTable('flashcards', {
 export const cards = sqliteTable('cards', {
   id: text('id').primaryKey(),
   back: text('back').notNull(),
-  order: integer('order').notNull(),
+  position: integer('position').notNull(),
   front: text('front').notNull(),
   flashcardId: text('flashcard_id').notNull().references(() => flashcards.id, { onDelete: 'cascade' }),
 });
 
 export const prompts = sqliteTable('prompts', {
   id: text('id').primaryKey(),
-  difficulty: text('difficulty'),
   message: text('message').notNull(), 
 });
 

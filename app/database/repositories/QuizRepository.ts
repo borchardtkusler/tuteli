@@ -7,10 +7,20 @@ import { db } from '../index';
 export class QuizRepository extends BaseRepository<Quiz, CreateQuizData, UpdateQuizData> {
   protected table = quizzes;
 
+  /**
+   * return quizzes by chat id
+   * @param chatId 
+   * @returns 
+   */
   async findByChatId(chatId: string): Promise<Quiz[]> {
     return this.findMany({ chatId } as Partial<Quiz>);
   }
 
+  /**
+   * return quizzes by title
+   * @param title 
+   * @returns 
+   */
   async findByTitle(title: string): Promise<Quiz[]> {
     return this.findMany({ title } as Partial<Quiz>);
   }
@@ -25,13 +35,11 @@ export class QuizRepository extends BaseRepository<Quiz, CreateQuizData, UpdateQ
       const quiz = await this.findById(id);
       if (!quiz) return null;
 
-      // Buscar questions do quiz
       const quizQuestions = await db
         .select()
         .from(questions)
         .where(eq(questions.quizId, id));
 
-      // Buscar options para cada question
       const questionsWithOptions = await Promise.all(
         quizQuestions.map(async (question) => {
           const questionOptions = await db

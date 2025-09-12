@@ -7,7 +7,7 @@ export interface Flashcard {
 }
 
 export interface FlashcardWithCards extends Flashcard {
-  cards: any[]; // Use any[] to avoid circular import
+  cards: any[]; 
 }
 
 export interface CreateFlashcardData {

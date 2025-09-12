@@ -43,7 +43,6 @@ class DatabaseService {
     return DatabaseService.instance;
   }
 
-  // Common utility methods
   async getUserWithAllData(userId: string) {
     const user = await this.users.findById(userId);
     if (!user) return null;

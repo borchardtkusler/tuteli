@@ -39,15 +39,8 @@ export default function App() {
 		'HindMadurai-Bold': require('./assets/fonts/HindMadurai-Bold.ttf'),
 	});
 
-	const { success: migrationSuccess, error: migrationError } = useDbMigration();
-	
-	if (migrationError) {
-	  console.error('Database migration failed:', migrationError);
-	}
-	
-	if (migrationSuccess) {
-	  console.log('Database migration completed successfully');
-	}
+	useDbMigration();
+
 
 	if (!fontsLoaded) return null;
 

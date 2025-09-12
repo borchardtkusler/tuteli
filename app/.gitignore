@@ -10,11 +10,6 @@ npm-debug.*
 *.orig.*
 web-build/
 
-# Database
-database/migrations/
-*.db
-*.sqlite
-
 ios
 android
 
