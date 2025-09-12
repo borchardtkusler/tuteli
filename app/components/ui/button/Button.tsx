@@ -40,10 +40,15 @@ const BG_BY_VARIANT: Record<Variant, string> = {
 	primary: 'bg-blue-300',
 	secondary: 'bg-neutrals-200',
 };
+
+const BG_DISABLED: string = 'bg-neutrals-500';
+
 const TEXT_BY_VARIANT: Record<Variant, string> = {
 	primary: 'text-white',
 	secondary: 'text-neutrals-400',
 };
+
+const TEXT_DISABLED: string = 'text-neutrals-300';
 
 export function Button({
 	size,
@@ -58,7 +63,11 @@ export function Button({
 	...paperProps
 }: Props) {
 	const radiusClass = ROUNDED_BY_RADIUS[radius];
-	const buttonClasses = twMerge(className, PADDING_BY_SIZE[size], TEXT_BY_VARIANT[variant]);
+	const buttonClasses = twMerge(
+		className, 
+		PADDING_BY_SIZE[size], 
+		disabled ? TEXT_DISABLED : TEXT_BY_VARIANT[variant]
+	);
 
 	return (
 		<View>
@@ -67,7 +76,10 @@ export function Button({
 				onPress={onPress}
 				disabled={disabled}
 				loading={loading}
-				className={twMerge(radiusClass, BG_BY_VARIANT[variant])}
+				className={twMerge(
+					radiusClass, 
+					disabled ? BG_DISABLED : BG_BY_VARIANT[variant]
+				)}
 				icon={
 					LucideIcon
 						? (p) => (

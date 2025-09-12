@@ -1,5 +1,6 @@
 import { ReactNode } from "react";
 import { ImageBackground } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 const DefaultBackground = ({ children }: { children: ReactNode }) => {
 	return (
@@ -8,7 +9,9 @@ const DefaultBackground = ({ children }: { children: ReactNode }) => {
 			className="flex-1"
 			resizeMode="cover"
 		>
-			{children}
+			<SafeAreaView className="flex-1">
+				{children}
+			</SafeAreaView>
 		</ImageBackground>
 	);
 }

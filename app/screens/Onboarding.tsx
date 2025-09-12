@@ -22,7 +22,6 @@ const Onboarding = () => {
 
 	const handleNext = () => {
 		if (currentStep < stepper.length - 1) setCurrentStep((s) => s + 1);
-		else console.log('Onboarding finalizado');
 	};
 
 	const stepper: Stepper[] = [
@@ -110,7 +109,7 @@ const Onboarding = () => {
 					radius={8}
 					size="md"
 					variant="primary"
-					onPress={() => navigation.navigate('Home' as never)}>
+					onPress={() => navigation.navigate('Upload' as never)}>
 					Vamos começar!
 				</Button>
 			),
