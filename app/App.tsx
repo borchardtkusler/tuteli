@@ -1,26 +1,18 @@
 import './global.css';
 
-import { DefaultTheme, DarkTheme } from '@react-navigation/native';
 import { useColorScheme } from 'react-native';
-import { useMemo } from 'react';
 
 import 'react-native-gesture-handler';
 import './styles/nativewind-interop';
 
 import Navigation from './navigation';
 
-import { Provider as PaperProvider, MD3DarkTheme, MD3LightTheme } from 'react-native-paper';
 import { useFonts } from 'expo-font';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { MD3DarkTheme, MD3LightTheme, Provider as PaperProvider } from 'react-native-paper';
 
 export default function App() {
 	const colorScheme = useColorScheme();
 	const paperTheme = colorScheme === 'dark' ? MD3DarkTheme : MD3LightTheme;
-
-	const navTheme = useMemo(
-		() => (colorScheme === 'dark' ? DarkTheme : DefaultTheme),
-		[colorScheme]
-	);
 
 	const [fontsLoaded] = useFonts({
 		'Montserrat-Regular': require('./assets/fonts/Montserrat-Regular.ttf'),
@@ -42,10 +34,8 @@ export default function App() {
 	if (!fontsLoaded) return null;
 
 	return (
-		<SafeAreaProvider>
-			<PaperProvider theme={paperTheme}>
-				<Navigation theme={navTheme} />
-			</PaperProvider>
-		</SafeAreaProvider>
+		<PaperProvider theme={paperTheme}>
+			<Navigation />
+		</PaperProvider>
 	);
 }
