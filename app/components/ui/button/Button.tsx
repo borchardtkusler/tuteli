@@ -7,7 +7,7 @@ import { Body } from '../typography';
 type BodySize = 'xs' | 'sm' | 'md' | 'lg';
 
 type BtnSize = 'sm' | 'md' | 'lg';
-type Variant = 'primary' | 'secondary';
+type Variant = 'primary' | 'secondary' | 'tertiary';
 type Radius = 8 | 'full';
 
 type Props = Omit<ButtonProps, 'children' | 'icon' | 'mode'> & {
@@ -39,13 +39,15 @@ const ROUNDED_BY_RADIUS: Record<Radius, string> = {
 const BG_BY_VARIANT: Record<Variant, string> = {
 	primary: 'bg-blue-300',
 	secondary: 'bg-neutrals-200',
+	tertiary: 'bg-brown-100',
 };
 
 const BG_DISABLED: string = 'bg-neutrals-500';
 
 const TEXT_BY_VARIANT: Record<Variant, string> = {
-	primary: 'text-white',
+	primary: 'text-neutrals-100',
 	secondary: 'text-neutrals-400',
+	tertiary: 'text-neutrals-100',
 };
 
 const TEXT_DISABLED: string = 'text-neutrals-300';
@@ -64,8 +66,8 @@ export function Button({
 }: Props) {
 	const radiusClass = ROUNDED_BY_RADIUS[radius];
 	const buttonClasses = twMerge(
-		className, 
-		PADDING_BY_SIZE[size], 
+		className,
+		PADDING_BY_SIZE[size],
 		disabled ? TEXT_DISABLED : TEXT_BY_VARIANT[variant]
 	);
 
@@ -77,7 +79,7 @@ export function Button({
 				disabled={disabled}
 				loading={loading}
 				className={twMerge(
-					radiusClass, 
+					radiusClass,
 					disabled ? BG_DISABLED : BG_BY_VARIANT[variant]
 				)}
 				icon={
