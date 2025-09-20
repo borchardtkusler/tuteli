@@ -8,6 +8,8 @@ module.exports = function (api) {
 			'nativewind/babel',
 		],
 
-		plugins,
+		plugins: [
+      		["inline-import", { "extensions": [".sql"] }] 
+    	]
 	};
 };

@@ -6,6 +6,7 @@ import 'react-native-gesture-handler';
 import './styles/nativewind-interop';
 
 import Navigation from './navigation';
+import { useDbMigration } from './database';
 
 import { useFonts } from 'expo-font';
 import { MD3DarkTheme, MD3LightTheme, Provider as PaperProvider } from 'react-native-paper';
@@ -30,6 +31,9 @@ export default function App() {
 		'HindMadurai-SemiBold': require('./assets/fonts/HindMadurai-SemiBold.ttf'),
 		'HindMadurai-Bold': require('./assets/fonts/HindMadurai-Bold.ttf'),
 	});
+
+	useDbMigration();
+
 
 	if (!fontsLoaded) return null;
 
