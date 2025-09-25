@@ -1,6 +1,18 @@
 import { Pressable, View } from 'react-native';
 import { twMerge } from 'tailwind-merge';
 import { Body } from '../typography';
+import Animated, {
+	FadeIn,
+	FadeOut,
+	Layout,
+	SlideInDown,
+	SlideOutUp,
+	ZoomIn,
+	ZoomOut,
+} from 'react-native-reanimated';
+
+const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
+const AnimatedView = Animated.createAnimatedComponent(View);
 
 type QuizOptionProps = {
 	text: string;
@@ -38,23 +50,30 @@ export const QuizOption = ({
 	const textColor = 'text-neutrals-900';
 
 	return (
-		<Pressable
+		<AnimatedPressable
 			onPress={editable && !disabled ? onPress : undefined}
 			disabled={disabled || !editable}
 			className={twMerge('mb-4 rounded-xl p-4', bgColor, shadow)}
 			accessibilityRole="button"
-			accessibilityState={{ selected: isSelected, disabled }}>
+			accessibilityState={{ selected: isSelected, disabled }}
+			layout={Layout.springify()}
+			entering={FadeIn.duration(300)}
+			exiting={FadeOut.duration(200)}>
 			<Body size="lg" weight="regular" className={twMerge(textColor)}>
 				{text}
 			</Body>
+
 			{revealed && isCorrect && explanation && (
-				<View className="mt-2">
+				<AnimatedView
+					className="mt-2"
+					entering={ZoomIn.duration(400).delay(200)}
+					layout={Layout.springify()}>
 					<Body size="sm" weight="regular">
 						{explanation}
 					</Body>
-				</View>
+				</AnimatedView>
 			)}
-		</Pressable>
+		</AnimatedPressable>
 	);
 };
 
