@@ -8,12 +8,16 @@ import Onboarding from '../screens/Onboarding';
 import Upload from '../screens/Upload';
 import Chat from '../screens/Chat';
 
+/* Import test screens here */
+import QuizOptionTest from 'screens/QuizTest';
+
 /* Add screens to the navigator */
 const Stack = createStackNavigator({
 	screens: {
 		Onboarding,
 		Upload,
 		Chat,
+		QuizOptionTest, //test screen
 	},
 	initialRouteName: 'Onboarding',
 	screenOptions: {
