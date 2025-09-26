@@ -2,9 +2,7 @@ import * as React from 'react';
 import { View } from 'react-native';
 import { ProgressBar as ProgressRP } from 'react-native-paper';
 
-type Props = {
-	value: number;
-};
+type Props = { value: number };
 
 function clamp01(n: number) {
 	if (isNaN(n)) return 0;
@@ -24,12 +22,8 @@ export function ProgressBar({ value }: Props) {
 			testID="progressbar">
 			<ProgressRP
 				progress={progress}
-				color="#20325D"
-				style={{
-					height: '100%',
-					backgroundColor: 'transparent',
-					borderRadius: 9999,
-				}}
+				color="#20325D" // cor da barra
+				className="h-full rounded-full bg-transparent" // aplicado via cssInterop
 			/>
 		</View>
 	);

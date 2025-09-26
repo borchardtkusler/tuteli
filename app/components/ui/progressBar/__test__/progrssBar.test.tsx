@@ -4,20 +4,17 @@ import { ProgressBar } from '../ProgressBar';
 jest.mock('react-native-paper', () => {
 	const { View } = jest.requireActual('react-native');
 
-	const ProgressBarMock = ({ progress, color, style }: any) => {
-		return (
-			<View
-				testID="paper-progress"
-				progress={progress}
-				color={color}
-				style={style}
-			/>
-		);
-	};
+	const ProgressBarMock = ({ progress, color, style, className }: any) => (
+		<View
+			testID="paper-progress"
+			progress={progress}
+			color={color}
+			style={style}
+			className={className}
+		/>
+	);
 
-	return {
-		ProgressBar: ProgressBarMock,
-	};
+	return { ProgressBar: ProgressBarMock };
 });
 
 describe('ProgressBar (wrapper)', () => {
@@ -71,16 +68,13 @@ describe('ProgressBar (wrapper)', () => {
 		expect(cls).toContain('overflow-hidden');
 	});
 
-	it('sets inner style to occupy full height and rounded borders', () => {
+	it('applies inner classes for full height and rounded borders', () => {
 		const { getByTestId } = render(<ProgressBar value={70} />);
 		const paper = getByTestId('paper-progress');
 
-		const style = Array.isArray(paper.props.style)
-			? Object.assign({}, ...paper.props.style)
-			: paper.props.style || {};
-
-		expect(style.height).toBe('100%');
-		expect(style.backgroundColor).toBe('transparent');
-		expect(style.borderRadius).toBe(9999);
+		const cls: string = paper.props.className ?? '';
+		expect(cls).toContain('h-full');
+		expect(cls).toContain('rounded-full');
+		expect(cls).toContain('bg-transparent');
 	});
 });
