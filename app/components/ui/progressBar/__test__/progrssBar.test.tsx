@@ -21,13 +21,13 @@ jest.mock('react-native-paper', () => {
 });
 
 describe('ProgressBar (wrapper)', () => {
-	it('renderiza sem crash', () => {
+	it('renders without crashing', () => {
 		const { getByTestId } = render(<ProgressBar value={50} />);
 		expect(getByTestId('progressbar')).toBeTruthy();
 		expect(getByTestId('paper-progress')).toBeTruthy();
 	});
 
-	it('usa accessibilityRole="progressbar" e accessibilityValue corretos', () => {
+	it('uses accessibilityRole="progressbar" and correct accessibilityValue', () => {
 		const { getByTestId } = render(<ProgressBar value={42} />);
 		const wrapper = getByTestId('progressbar');
 
@@ -39,7 +39,7 @@ describe('ProgressBar (wrapper)', () => {
 		});
 	});
 
-	it('faz clamp do valor: <0 → 0, >100 → 1, NaN → 0', () => {
+	it('clamps value: <0 → 0, >100 → 1, NaN → 0', () => {
 		const { getByTestId, rerender } = render(<ProgressBar value={-10} />);
 		let paper = getByTestId('paper-progress');
 		expect(paper.props.progress).toBe(0);
@@ -53,13 +53,13 @@ describe('ProgressBar (wrapper)', () => {
 		expect(paper.props.progress).toBe(0);
 	});
 
-	it('converte porcentagem corretamente: 45 → 0.45', () => {
+	it('converts percentage correctly: 45 → 0.45', () => {
 		const { getByTestId } = render(<ProgressBar value={45} />);
 		const paper = getByTestId('paper-progress');
 		expect(paper.props.progress).toBeCloseTo(0.45, 5);
 	});
 
-	it('aplica classes utilitárias esperadas no wrapper', () => {
+	it('applies expected utility classes to the wrapper', () => {
 		const { getByTestId } = render(<ProgressBar value={10} />);
 		const wrapper = getByTestId('progressbar');
 
@@ -71,7 +71,7 @@ describe('ProgressBar (wrapper)', () => {
 		expect(cls).toContain('overflow-hidden');
 	});
 
-	it('define estilo interno para ocupar altura total e bordas arredondadas', () => {
+	it('sets inner style to occupy full height and rounded borders', () => {
 		const { getByTestId } = render(<ProgressBar value={70} />);
 		const paper = getByTestId('paper-progress');
 
