@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="51789919-b1ad-4b0b-8a9d-76ad732433ea" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/app/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/App.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/README.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/app-env.d.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/app.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/assets/adaptive-icon.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/assets/background-light.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/assets/favicon.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/assets/fonts/HindMadurai-Bold.ttf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/assets/fonts/HindMadurai-Medium.ttf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/assets/fonts/HindMadurai-Regular.ttf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/assets/fonts/HindMadurai-SemiBold.ttf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/assets/fonts/Lora-Bold.ttf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/assets/fonts/Lora-Medium.ttf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/assets/fonts/Lora-Regular.ttf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/assets/fonts/Lora-SemiBold.ttf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/assets/fonts/Montserrat-Bold.ttf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/assets/fonts/Montserrat-Medium.ttf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/assets/fonts/Montserrat-Regular.ttf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/assets/fonts/Montserrat-SemiBold.ttf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/assets/icon.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/assets/logo.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/assets/logo.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/assets/splash.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/babel.config.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/components/background/DefaultBackground.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/components/ui/button/Button.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/components/ui/button/__tests__/button.test.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/components/ui/chat/MessageBubble.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/components/ui/chat/ShortcutCard.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/components/ui/checkbox/Checkbox.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/components/ui/checkbox/__tests__/Checkbox.test.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/components/ui/form/TextInputField.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/components/ui/header/Header.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/components/ui/typography/Body.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/components/ui/typography/Subtitle.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/components/ui/typography/Title.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/components/ui/typography/index.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/components/ui/upload/UploadArea.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/database/README.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/database/index.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/database/migrations/0000_same_ezekiel_stane.sql" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/database/migrations/meta/0000_snapshot.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/database/migrations/meta/_journal.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/database/migrations/migrations.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/database/models/Card.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/database/models/Chat.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/database/models/Difficulty.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/database/models/File.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/database/models/Flashcard.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/database/models/Folder.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/database/models/Message.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/database/models/Option.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/database/models/ParsedDocument.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/database/models/Prompt.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/database/models/Question.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/database/models/Quiz.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/database/models/User.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/database/repositories/BaseRepository.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/database/repositories/CardRepository.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/database/repositories/ChatRepository.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/database/repositories/FlashcardRepository.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/database/repositories/FolderRepository.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/database/repositories/MessageRepository.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/database/repositories/OptionRepository.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/database/repositories/ParsedDocumentRepository.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/database/repositories/QuestionRepository.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/database/repositories/QuizRepository.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/database/repositories/UserRepository.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/database/schema.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/database/services/DatabaseService.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/drizzle.config.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/eslint.config.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/global.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/jest.config.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/jest.setup.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/metro.config.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/nativewind-env.d.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/navigation/index.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/package-lock.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/package.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/prettier.config.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/screens/Chat.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/screens/Onboarding.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/screens/Upload.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/store/database/BaseStore.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/store/database/ChatStore.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/store/database/FolderStore.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/store/database/UserStore.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/store/example/example.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/styles/nativewind-interop.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/tailwind.config.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/tsconfig.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/types/index.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/types/reanimater-mock.d.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/types/svg.d.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/package-lock.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/server/src/prompts/prompt_resumo.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/server/.gitignore" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Python Script" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 5
+}</component>
+  <component name="ProjectId" id="31z6yakY2DBgPNKGcmIdFhY1Fmz" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "git-widget-placeholder": "Merging feat/US-3-2-1",
+    "last_opened_file_path": "C:/Users/Júnior/tuteli",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "vue.rearranger.settings.migration": "true"
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\Júnior\tuteli\server\src\prompts" />
+    </key>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-js-predefined-d6986cc7102b-e03c56caf84a-JavaScript-PY-252.23892.515" />
+        <option value="bundled-python-sdk-7e47963ff851-f0eec537fc84-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-252.23892.515" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="51789919-b1ad-4b0b-8a9d-76ad732433ea" name="Changes" comment="" />
+      <created>1756514808883</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1756514808883</updated>
+      <workItem from="1756514810585" duration="1287000" />
+      <workItem from="1757107176400" duration="3693000" />
+      <workItem from="1757718452660" duration="5717000" />
+      <workItem from="1757898901758" duration="1244000" />
+      <workItem from="1758764339469" duration="86000" />
+      <workItem from="1758926234738" duration="559000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="OPEN_GENERIC_TABS">
+      <map>
+        <entry key="fc784e9d-b0f0-4ac0-9422-072be763f930" value="TOOL_WINDOW" />
+      </map>
+    </option>
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+        <entry key="fc784e9d-b0f0-4ac0-9422-072be763f930">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>
