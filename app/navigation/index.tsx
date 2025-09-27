@@ -7,6 +7,7 @@ import { View, Text } from 'react-native';
 import Onboarding from '../screens/Onboarding';
 import Upload from '../screens/Upload';
 import Chat from '../screens/Chat';
+import { Minigames } from 'screens/Minigames';
 
 /* Add screens to the navigator */
 const Stack = createStackNavigator({
@@ -14,10 +15,11 @@ const Stack = createStackNavigator({
 		Onboarding,
 		Upload,
 		Chat,
+		Minigames,
 	},
 	initialRouteName: 'Onboarding',
 	screenOptions: {
-		headerShown: false
+		headerShown: false,
 	},
 });
 
