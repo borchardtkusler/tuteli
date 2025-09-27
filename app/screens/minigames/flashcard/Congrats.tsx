@@ -3,7 +3,6 @@ import { Button } from 'components/ui/button/Button';
 import { Header } from 'components/ui/header/Header';
 import { Body, Title } from 'components/ui/typography';
 import { PartyPopper } from 'lucide-react-native';
-import React from 'react';
 import { View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 
