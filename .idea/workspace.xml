@@ -5,105 +5,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="51789919-b1ad-4b0b-8a9d-76ad732433ea" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/app/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/App.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/README.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/app-env.d.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/app.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/assets/adaptive-icon.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/assets/background-light.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/assets/favicon.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/assets/fonts/HindMadurai-Bold.ttf" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/assets/fonts/HindMadurai-Medium.ttf" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/assets/fonts/HindMadurai-Regular.ttf" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/assets/fonts/HindMadurai-SemiBold.ttf" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/assets/fonts/Lora-Bold.ttf" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/assets/fonts/Lora-Medium.ttf" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/assets/fonts/Lora-Regular.ttf" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/assets/fonts/Lora-SemiBold.ttf" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/assets/fonts/Montserrat-Bold.ttf" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/assets/fonts/Montserrat-Medium.ttf" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/assets/fonts/Montserrat-Regular.ttf" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/assets/fonts/Montserrat-SemiBold.ttf" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/assets/icon.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/assets/logo.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/assets/logo.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/assets/splash.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/babel.config.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/components/background/DefaultBackground.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/components/ui/button/Button.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/components/ui/button/__tests__/button.test.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/components/ui/chat/MessageBubble.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/components/ui/chat/ShortcutCard.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/components/ui/checkbox/Checkbox.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/components/ui/checkbox/__tests__/Checkbox.test.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/components/ui/form/TextInputField.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/components/ui/header/Header.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/components/ui/typography/Body.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/components/ui/typography/Subtitle.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/components/ui/typography/Title.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/components/ui/typography/index.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/components/ui/upload/UploadArea.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/database/README.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/database/index.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/database/migrations/0000_same_ezekiel_stane.sql" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/database/migrations/meta/0000_snapshot.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/database/migrations/meta/_journal.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/database/migrations/migrations.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/database/models/Card.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/database/models/Chat.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/database/models/Difficulty.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/database/models/File.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/database/models/Flashcard.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/database/models/Folder.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/database/models/Message.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/database/models/Option.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/database/models/ParsedDocument.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/database/models/Prompt.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/database/models/Question.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/database/models/Quiz.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/database/models/User.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/database/repositories/BaseRepository.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/database/repositories/CardRepository.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/database/repositories/ChatRepository.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/database/repositories/FlashcardRepository.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/database/repositories/FolderRepository.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/database/repositories/MessageRepository.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/database/repositories/OptionRepository.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/database/repositories/ParsedDocumentRepository.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/database/repositories/QuestionRepository.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/database/repositories/QuizRepository.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/database/repositories/UserRepository.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/database/schema.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/database/services/DatabaseService.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/drizzle.config.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/eslint.config.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/global.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/jest.config.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/jest.setup.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/metro.config.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/nativewind-env.d.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/navigation/index.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/package-lock.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/package.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/prettier.config.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/screens/Chat.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/screens/Onboarding.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/screens/Upload.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/store/database/BaseStore.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/store/database/ChatStore.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/store/database/FolderStore.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/store/database/UserStore.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/store/example/example.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/styles/nativewind-interop.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/tailwind.config.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/tsconfig.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/types/index.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/types/reanimater-mock.d.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/types/svg.d.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/package-lock.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/server/src/prompts/prompt_resumo.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/server/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/server/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/tuteli.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/tuteli.iml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -128,22 +32,23 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "Merging feat/US-3-2-1",
-    "last_opened_file_path": "C:/Users/Júnior/tuteli",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;feat/US-5-2-1&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/Júnior/tuteli&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\Users\Júnior\tuteli\server\src\prompts" />
@@ -169,7 +74,8 @@
       <workItem from="1757718452660" duration="5717000" />
       <workItem from="1757898901758" duration="1244000" />
       <workItem from="1758764339469" duration="86000" />
-      <workItem from="1758926234738" duration="559000" />
+      <workItem from="1758926234738" duration="6383000" />
+      <workItem from="1758934888331" duration="322000" />
     </task>
     <servers />
   </component>
