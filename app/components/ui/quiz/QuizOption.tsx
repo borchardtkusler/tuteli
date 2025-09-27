@@ -25,7 +25,7 @@ type QuizOptionProps = {
 	disabled?: boolean;
 };
 
-export const QuizOption = ({
+const QuizOption = ({
 	text,
 	explanation,
 	isSelected,
@@ -77,4 +77,4 @@ export const QuizOption = ({
 	);
 };
 
-export default QuizOption;
+export { QuizOption };

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { View, SafeAreaView, TouchableOpacity, Text } from 'react-native';
 import { Header } from 'components/ui/header/Header';
-import QuizOption from 'components/ui/quiz/QuizOption';
+import { QuizOption } from 'components/ui/quiz/QuizOption';
 
 const options = [
 	{
