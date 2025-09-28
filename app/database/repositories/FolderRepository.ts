@@ -53,7 +53,7 @@ export class FolderRepository extends BaseRepository<Folder, CreateFolderData, U
 			const defaultFolderData = await db
 				.insert(folders)
 				.values({
-					id: crypto.randomUUID(),
+					id: `folder-${Date.now()}-${Math.random()}`,
 					name: 'default',
 					color: '#6366f1',
 					userId: userId,

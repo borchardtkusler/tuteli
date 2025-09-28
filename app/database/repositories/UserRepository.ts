@@ -27,12 +27,14 @@ export class UserRepository extends BaseRepository<User, CreateUserData, UpdateU
 			})
 			.returning();
 
-		await db.insert(folders).values({
-			id: crypto.randomUUID(),
+		const folder = await db.insert(folders).values({
+			id: `default-${Date.now()}-${Math.random()}`,
 			name: 'default',
 			color: '#6366f1',
 			userId: dbUser[0].id,
 		});
+
+		console.log(folder);
 
 		const createdUser = await this.findById(dbUser[0].id);
 

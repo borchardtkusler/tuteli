@@ -74,6 +74,7 @@ export const useUserStore = create<UserStore>()(
 								: 'Error creating user',
 						loading: false,
 					});
+					console.log(error);
 					return null;
 				}
 			},
