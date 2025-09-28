@@ -22,6 +22,7 @@ export class UserRepository extends BaseRepository<User, CreateUserData, UpdateU
 			.values({
 				id: data.id,
 				name: data.name,
+				age: data.age,
 				learningStyle: data.learningStyle,
 				difficulties: difficultiesJson,
 			})
@@ -60,6 +61,7 @@ export class UserRepository extends BaseRepository<User, CreateUserData, UpdateU
 		return {
 			id: userData.id,
 			name: userData.name,
+			age: userData.age,
 			learningStyle: userData.learningStyle,
 			difficulties,
 		} as User;
@@ -89,6 +91,7 @@ export class UserRepository extends BaseRepository<User, CreateUserData, UpdateU
 		const updateData: any = {};
 
 		if (data.name !== undefined) updateData.name = data.name;
+		if (data.age !== undefined) updateData.age = data.age;
 		if (data.learningStyle !== undefined) updateData.learningStyle = data.learningStyle;
 		if (data.difficulties !== undefined) {
 			updateData.difficulties = JSON.stringify(data.difficulties);
