@@ -1,21 +1,21 @@
-import { LearningStyle, Difficulty } from '../datatypes';
+import { LearningStyleId, DifficultyId } from '../../types';
 
 export interface User {
-  id: string;
-  name: string;
-  learningStyle?: LearningStyle;
-  difficulties: Difficulty[];
+	id: string;
+	name: string;
+	learningStyle?: LearningStyleId;
+	difficulties: DifficultyId[];
 }
 
 export interface CreateUserData {
-  name: string;
-  learningStyle?: LearningStyle;
-  difficultyIds?: string[];
+	id: string;
+	name: string;
+	learningStyle?: LearningStyleId;
+	difficulties?: DifficultyId[];
 }
 
 export interface UpdateUserData {
-  name?: string;
-  learningStyle?: LearningStyle;
-  difficultyIds?: string[];
+	name?: string;
+	learningStyle?: LearningStyleId;
+	difficulties?: DifficultyId[];
 }
-
