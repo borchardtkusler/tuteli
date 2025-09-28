@@ -20,24 +20,21 @@ export class UserRepository extends BaseRepository<User, CreateUserData, UpdateU
 		const dbUser = await db
 			.insert(users)
 			.values({
-				id: data.id, // ID fornecido pelo backend
+				id: data.id,
 				name: data.name,
 				learningStyle: data.learningStyle,
 				difficulties: difficultiesJson,
 			})
 			.returning();
 
-		// Create default folder for the user
 		await db.insert(folders).values({
 			id: crypto.randomUUID(),
 			name: 'default',
-			color: '#6366f1', // A nice default color
+			color: '#6366f1',
 			userId: dbUser[0].id,
 		});
 
-		console.log('🔧 Usuário inserido no DB:', dbUser[0]);
 		const createdUser = await this.findById(dbUser[0].id);
-		console.log('🔧 Usuário encontrado após criação:', createdUser);
 
 		if (!createdUser) {
 			throw new Error(`Falha ao criar usuário com ID: ${dbUser[0].id}`);
