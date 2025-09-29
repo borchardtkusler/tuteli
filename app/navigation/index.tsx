@@ -10,31 +10,14 @@ import Upload from '../screens/Upload';
 import Chat from '../screens/Chat';
 import { Congrats, Flashcard } from 'screens/minigames';
 
-/* Add screens to the navigator */
-const Stack = createStackNavigator({
-	screens: {
-		Onboarding,
-		Upload,
-		Chat,
-		Flashcard,
-		Congrats,
-	},
-	initialRouteName: 'Onboarding',
-	screenOptions: {
-		headerShown: false,
-	},
-});
-
-type RootNavigatorParamList = StaticParamList<typeof Stack>;
-
-declare global {
-	namespace ReactNavigation {
-		// eslint-disable-next-line @typescript-eslint/no-empty-object-type
-		interface RootParamList extends RootNavigatorParamList {}
-	}
-}
-
-const Navigation = createStaticNavigation(Stack);
+/* Define the types for the navigation stack */
+export type RootStackParamList = {
+  Onboarding: undefined;
+  Upload: undefined;
+  Chat: { chatName: string };
+  Flashcard: undefined;
+  Congrats: { score?: number }; 
+};
 
 export default function AppNavigation() {
 	const { currentUser } = useUserStore();
@@ -52,11 +35,13 @@ export default function AppNavigation() {
 		);
 	}
 
-	const StackWithInitialRoute = createStackNavigator({
+	const StackWithInitialRoute = createStackNavigator<RootStackParamList>({
 		screens: {
 			Onboarding,
 			Upload,
 			Chat,
+			Flashcard,
+			Congrats,
 		},
 		initialRouteName: currentUser ? 'Upload' : 'Onboarding',
 		screenOptions: {
