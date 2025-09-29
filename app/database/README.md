@@ -19,7 +19,9 @@ database/
 ## 🏗️ Architecture Overview
 
 ### Database Schema (`schema.ts`)
+
 Defines all database tables using Drizzle ORM:
+
 - **users** - User accounts and learning preferences
 - **chats** - Conversation threads
 - **messages** - Chat messages
@@ -31,10 +33,11 @@ Defines all database tables using Drizzle ORM:
 - **flashcards** - Flashcard sets
 - **cards** - Individual flashcards
 - **parsed_documents** - Processed documents
-- **prompts** - AI prompts
 
 ### Models (`models/`)
+
 TypeScript interfaces for type safety:
+
 - `User.ts` - User interfaces and types
 - `Chat.ts` - Chat-related types
 - `Message.ts` - Message interfaces
@@ -43,7 +46,9 @@ TypeScript interfaces for type safety:
 - `Flashcard.ts` - Flashcard types
 
 ### Repositories (`repositories/`)
+
 Data access layer with CRUD operations:
+
 - `BaseRepository.ts` - Common operations base class
 - `UserRepository.ts` - User-specific operations
 - `ChatRepository.ts` - Chat operations
@@ -52,11 +57,13 @@ Data access layer with CRUD operations:
 - Other entity-specific repositories
 
 ### Services (`services/`)
+
 - `DatabaseService.ts` - Centralized service managing all repositories
 
 ## 🚀 Generating Migrations
 
 When you modify the schema, generate new migration files:
+
 ```bash
 # Generate migration after schema changes
 npx drizzle-kit generate
@@ -70,7 +77,9 @@ npx drizzle-kit generate --name "add_new_table"
 State management stores located in `/store/database/`:
 
 ### UserStore
+
 Available methods:
+
 - `createUser(userData)`
 - `loadCurrentUser(userId)`
 - `updateUser(userId, updates)`
@@ -79,7 +88,9 @@ Available methods:
 - `clearCurrentUser()`
 
 ### ChatStore
+
 Available methods:
+
 - `createChat(chatData)`
 - `loadChats()`
 - `loadChatsByFolder(folderId)`
@@ -89,7 +100,9 @@ Available methods:
 - `clearCurrentChat()`
 
 ### FolderStore
+
 Available methods:
+
 - `createFolder(folderData)`
 - `loadUserFolders(userId)`
 - `updateFolder(folderId, updates)`
@@ -100,6 +113,7 @@ Available methods:
 ## 🔧 Database Configuration
 
 The database is configured in `index.ts` with:
+
 - **Driver**: expo-sqlite
 - **ORM**: Drizzle ORM
 - **Schema**: All tables defined in `schema.ts`
@@ -112,6 +126,7 @@ The database is configured in `index.ts` with:
 - **Files**: `PascalCase` for model/repository files
 
 Example:
+
 ```sql
 -- Database
 users (id, name, email, learning_style, created_at)
@@ -119,5 +134,3 @@ users (id, name, email, learning_style, created_at)
 -- TypeScript
 User { id, name, email, learningStyle, createdAt }
 ```
-
-
