@@ -1,103 +1,104 @@
 import { BaseRepository } from './BaseRepository';
-import { users, difficultyToUser } from '../schema';
-import { eq, and } from 'drizzle-orm';
+import { users, folders } from '../schema';
+import { eq } from 'drizzle-orm';
 import { db } from '../index';
-import { User, CreateUserData, UpdateUserData} from '../models/User';
+import { User, CreateUserData, UpdateUserData } from '../models/User';
 
 export class UserRepository extends BaseRepository<User, CreateUserData, UpdateUserData> {
-  protected table = users;
+	protected table = users;
 
-  /**
-   * Service for create user
-   * @param data - data for create user
-   * @returns  - created user
-   */
-  async create(data: CreateUserData): Promise<User> {
-    const user = await super.create({
-      name: data.name,
-      learningStyle: data.learningStyle,
-    });
+	/**
+	 * Service for create user
+	 * @param data - data for create user
+	 * @returns  - created user
+	 */
+	async create(data: CreateUserData): Promise<User> {
+		const difficultiesJson = data.difficulties
+			? JSON.stringify(data.difficulties)
+			: '[]';
 
-    if (data.difficultyIds && data.difficultyIds.length > 0) {
-      await this.addDifficultiesToUser(user.id, data.difficultyIds);
-    }
+		const dbUser = await db
+			.insert(users)
+			.values({
+				id: data.id,
+				name: data.name,
+				age: data.age,
+				learningStyle: data.learningStyle,
+				difficulties: difficultiesJson,
+			})
+			.returning();
 
-    return this.findById(user.id) as Promise<User>;
-  }
+		const folder = await db.insert(folders).values({
+			id: `default-${Date.now()}-${Math.random()}`,
+			name: 'default',
+			color: '#6366f1',
+			userId: dbUser[0].id,
+		});
 
-  /**
-   * service for return user by id
-   * @param id - user id
-   * @returns - user with difficulties
-   */
-  async findById(id: string): Promise<User | null> {
-    const user = await super.findById(id);
-    if (!user) return null;
+		console.log(folder);
 
-    const difficulties = await db
-      .select({ id: difficultyToUser.difficultyId })
-      .from(difficultyToUser)
-      .where(eq(difficultyToUser.userId, id));
+		const createdUser = await this.findById(dbUser[0].id);
 
-    return {
-      ...user,
-      difficulties: difficulties.map(d => d.id),
-    } as User;
-  }
+		if (!createdUser) {
+			throw new Error(`Falha ao criar usuário com ID: ${dbUser[0].id}`);
+		}
 
-  /**
-   * return what will be the only user in the database 
-   * @returns 
-   */
-  async GetUnicUser(): Promise<User | null> {
-    const user = await db.select().from(users).limit(1);
-    
-    if (user.length === 0) {
-      return null;
-    }
+		return createdUser;
+	}
 
-    return this.findById(user[0].id);
-  } 
+	/**
+	 * service for return user by id
+	 * @param id - user id
+	 * @returns - user with difficulties
+	 */
+	async findById(id: string): Promise<User | null> {
+		const dbResult = await db.select().from(users).where(eq(users.id, id)).limit(1);
+		if (dbResult.length === 0) return null;
 
+		const userData = dbResult[0];
+		const difficulties = userData.difficulties ? JSON.parse(userData.difficulties) : [];
 
-  /**
-   * private method to add difficulties to user model
-   * @param userId 
-   * @param difficultyIds 
-   */
-  private async addDifficultiesToUser(userId: string, difficultyIds: string[]): Promise<void> {
-    const values = difficultyIds.map(difficultyId => ({
-      userId,
-      difficultyId,
-    }));
+		return {
+			id: userData.id,
+			name: userData.name,
+			age: userData.age,
+			learningStyle: userData.learningStyle,
+			difficulties,
+		} as User;
+	}
 
-    await db.insert(difficultyToUser).values(values);
-  }
+	/**
+	 * return what will be the only user in the database
+	 * @returns
+	 */
+	async GetUnicUser(): Promise<User | null> {
+		const dbResult = await db.select().from(users).limit(1);
 
-  /**
-   * update user data
-   * @param id 
-   * @param data 
-   * @returns 
-   */
-  async updateUser(id: string, data: UpdateUserData): Promise<User | null> {
-     const userData = {
-      name: data.name,
-      learningStyle: data.learningStyle,
-    };
+		if (dbResult.length === 0) {
+			return null;
+		}
 
-    const updatedUser = await this.update(id, userData);
-    if (!updatedUser) return null;
+		return this.findById(dbResult[0].id);
+	}
 
-    if (data.difficultyIds !== undefined) {
-      await db.delete(difficultyToUser).where(eq(difficultyToUser.userId, id));
-      
-      if (data.difficultyIds.length > 0) {
-        await this.addDifficultiesToUser(id, data.difficultyIds);
-      }
-    }
+	/**
+	 * update user data
+	 * @param id
+	 * @param data
+	 * @returns
+	 */
+	async updateUser(id: string, data: UpdateUserData): Promise<User | null> {
+		const updateData: any = {};
 
-    return this.findById(id);
-  }
+		if (data.name !== undefined) updateData.name = data.name;
+		if (data.age !== undefined) updateData.age = data.age;
+		if (data.learningStyle !== undefined) updateData.learningStyle = data.learningStyle;
+		if (data.difficulties !== undefined) {
+			updateData.difficulties = JSON.stringify(data.difficulties);
+		}
 
+		await db.update(users).set(updateData).where(eq(users.id, id));
+
+		return this.findById(id);
+	}
 }

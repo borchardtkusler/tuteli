@@ -10,72 +10,95 @@ import { CardRepository } from '../repositories/CardRepository';
 import { ParsedDocumentRepository } from '../repositories/ParsedDocumentRepository';
 
 class DatabaseService {
-  private static instance: DatabaseService;
-  
-  public readonly users: UserRepository;
-  public readonly folders: FolderRepository;
-  public readonly chats: ChatRepository;
-  public readonly messages: MessageRepository;
-  public readonly quizzes: QuizRepository;
-  public readonly flashcards: FlashcardRepository;
-  public readonly questions: QuestionRepository;
-  public readonly options: OptionRepository;
-  public readonly cards: CardRepository;
-  public readonly parsedDocuments: ParsedDocumentRepository;
+	private static instance: DatabaseService;
 
-  private constructor() {
-    this.users = new UserRepository();
-    this.folders = new FolderRepository();
-    this.chats = new ChatRepository();
-    this.messages = new MessageRepository();
-    this.quizzes = new QuizRepository();
-    this.flashcards = new FlashcardRepository();
-    this.questions = new QuestionRepository();
-    this.options = new OptionRepository();
-    this.cards = new CardRepository();
-    this.parsedDocuments = new ParsedDocumentRepository();
-  }
+	public readonly users: UserRepository;
+	public readonly folders: FolderRepository;
+	public readonly chats: ChatRepository;
+	public readonly messages: MessageRepository;
+	public readonly quizzes: QuizRepository;
+	public readonly flashcards: FlashcardRepository;
+	public readonly questions: QuestionRepository;
+	public readonly options: OptionRepository;
+	public readonly cards: CardRepository;
+	public readonly parsedDocuments: ParsedDocumentRepository;
 
-  public static getInstance(): DatabaseService {
-    if (!DatabaseService.instance) {
-      DatabaseService.instance = new DatabaseService();
-    }
-    return DatabaseService.instance;
-  }
+	private constructor() {
+		this.users = new UserRepository();
+		this.folders = new FolderRepository();
+		this.chats = new ChatRepository();
+		this.messages = new MessageRepository();
+		this.quizzes = new QuizRepository();
+		this.flashcards = new FlashcardRepository();
+		this.questions = new QuestionRepository();
+		this.options = new OptionRepository();
+		this.cards = new CardRepository();
+		this.parsedDocuments = new ParsedDocumentRepository();
+	}
 
-  async getUserWithAllData(userId: string) {
-    const user = await this.users.findById(userId);
-    if (!user) return null;
+	public static getInstance(): DatabaseService {
+		if (!DatabaseService.instance) {
+			DatabaseService.instance = new DatabaseService();
+		}
+		return DatabaseService.instance;
+	}
 
-    const folders = await this.folders.findByUserId(userId);
-    const chats = await this.chats.findAll();
-    const userChats = chats.filter(chat => 
-      folders.some(folder => folder.id === chat.folderId)
-    );
+	async getUserWithAllData(userId: string) {
+		const user = await this.users.findById(userId);
+		if (!user) return null;
 
-    return {
-      user,
-      folders,
-      chats: userChats,
-    };
-  }
+		const folders = await this.folders.findByUserId(userId);
+		const chats = await this.chats.findAll();
+		const userChats = chats.filter((chat) =>
+			folders.some((folder) => folder.id === chat.folderId)
+		);
 
-  async getChatWithAllData(chatId: string) {
-    const chat = await this.chats.findById(chatId);
-    if (!chat) return null;
+		return {
+			user,
+			folders,
+			chats: userChats,
+		};
+	}
 
-    const quizzes = await this.quizzes.findByChatId(chatId);
-    const flashcards = await this.flashcards.findByChatId(chatId);
-    const messages = await this.messages.findByChatIdWithFiles(chatId);
+	async getChatWithAllData(chatId: string) {
+		const chat = await this.chats.findById(chatId);
+		if (!chat) return null;
 
-    return {
-      chat,
-      quizzes,
-      flashcards,
-      messages,
-    };
-  }
+		const quizzes = await this.quizzes.findByChatId(chatId);
+		const flashcards = await this.flashcards.findByChatId(chatId);
+		const messages = await this.messages.findByChatIdWithFiles(chatId);
+
+		return {
+			chat,
+			quizzes,
+			flashcards,
+			messages,
+		};
+	}
+
+	/**
+	 * Clear ALL data from the database (DANGER: This will delete everything!)
+	 */
+	async clearAllData(): Promise<void> {
+		console.warn('🚨 CLEARING ALL DATABASE DATA 🚨');
+
+		// Delete in order to respect foreign key constraints
+		await this.options.deleteAll();
+		await this.questions.deleteAll();
+		await this.quizzes.deleteAll();
+
+		await this.cards.deleteAll();
+		await this.flashcards.deleteAll();
+
+		await this.messages.deleteAll();
+		await this.parsedDocuments.deleteAll();
+		await this.chats.deleteAll();
+
+		await this.folders.deleteAll();
+		await this.users.deleteAll();
+
+		console.log('✅ All data cleared successfully');
+	}
 }
 
 export const databaseService = DatabaseService.getInstance();
-
