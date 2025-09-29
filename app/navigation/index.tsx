@@ -8,6 +8,16 @@ import { useUserStore } from '../store/database/UserStore';
 import Onboarding from '../screens/Onboarding';
 import Upload from '../screens/Upload';
 import Chat from '../screens/Chat';
+import { Congrats, Flashcard } from 'screens/minigames';
+
+/* Define the types for the navigation stack */
+export type RootStackParamList = {
+  Onboarding: undefined;
+  Upload: undefined;
+  Chat: { chatName: string };
+  Flashcard: undefined;
+  Congrats: { score?: number }; 
+};
 
 export default function AppNavigation() {
 	const { currentUser } = useUserStore();
@@ -25,11 +35,13 @@ export default function AppNavigation() {
 		);
 	}
 
-	const StackWithInitialRoute = createStackNavigator({
+	const StackWithInitialRoute = createStackNavigator<RootStackParamList>({
 		screens: {
 			Onboarding,
 			Upload,
 			Chat,
+			Flashcard,
+			Congrats,
 		},
 		initialRouteName: currentUser ? 'Upload' : 'Onboarding',
 		screenOptions: {
