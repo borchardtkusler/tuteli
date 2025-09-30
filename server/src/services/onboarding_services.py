@@ -1,17 +1,5 @@
-from sqlalchemy.orm import Session
-from src.models.onboarding_model import Onboarding
-from src.repositories.onboarding_repository import OnboardingRepository
-from src.dtos.onboarding_dto import OnboardingCreateDTO
+from server.src.repositories.onboarding_repository import save_onboarding
 
-class OnboardingService:
-    def __init__(self, db: Session):
-        self.repo = OnboardingRepository(db)
-
-    def create_onboarding(self, dto: OnboardingCreateDTO) -> Onboarding:
-        onboarding = Onboarding(
-            name=dto.name,
-            age=dto.age,
-            neurodivergences=dto.neurodivergences,
-            learning_style=dto.learning_style,
-        )
-        return self.repo.save(onboarding)
+def create_onboarding(data):
+    data["neurodivergences"] = ";".join([s.strip() for s in data["neurodivergences"].split(";")])
+    return save_onboarding(data)

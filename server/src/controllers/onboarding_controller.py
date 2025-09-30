@@ -1,25 +1,28 @@
-from fastapi import APIRouter, Depends, HTTPException
-from sqlalchemy.orm import Session
-from src.dtos.onboarding_dto import OnboardingCreateDTO, OnboardingResponseDTO
-from src.services.onboarding_service import OnboardingService
-from src.utils.config import get_db
+from flask import Blueprint, request, jsonify
+from server.src.dtos.onboarding_dto import validate_onboarding
+from server.src.services.onboarding_service import create_onboarding
 
-router = APIRouter()
+onboarding_bp = Blueprint("onboarding", __name__)
 
-@router.post("/onboarding", response_model=dict, status_code=201)
-def create_onboarding(dto: OnboardingCreateDTO, db: Session = Depends(get_db)):
+@onboarding_bp.route("/onboarding", methods=["POST"])
+def create():
+    data = request.get_json()
+    errors = validate_onboarding(data)
+
+    if errors:
+        return jsonify({"errors": errors}), 400
+
     try:
-        service = OnboardingService(db)
-        onboarding = service.create_onboarding(dto)
-        return {
+        user = create_onboarding(data)
+        return jsonify({
             "message": "Onboarding salvo com sucesso",
-            "user": OnboardingResponseDTO(
-                id=onboarding.id,
-                name=onboarding.name,
-                age=onboarding.age,
-                neurodivergences=onboarding.neurodivergences,
-                learning_style=onboarding.learning_style,
-            ).dict()
-        }
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+            "user": {
+                "id": user.id,
+                "name": user.name,
+                "age": user.age,
+                "neurodivergences": user.neurodivergences,
+                "learning_style": user.learning_style
+            }
+        }), 201
+    except Exception:
+        return jsonify({"error": "Erro ao salvar os dados no banco local"}), 500

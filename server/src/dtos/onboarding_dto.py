@@ -1,15 +1,16 @@
-from pydantic import BaseModel, constr, conint
-from uuid import UUID
+def validate_onboarding(data: dict):
+    errors = []
 
-class OnboardingCreateDTO(BaseModel):
-    name: constr(strip_whitespace=True, min_length=1)
-    age: conint(ge=0, le=120)
-    neurodivergences: constr(strip_whitespace=True, min_length=1)
-    learning_style: constr(strip_whitespace=True, min_length=1)
+    if "name" not in data or not isinstance(data["name"], str) or not data["name"].strip():
+        errors.append("Campo 'name' é obrigatório e deve ser string não vazia.")
 
-class OnboardingResponseDTO(BaseModel):
-    id: UUID
-    name: str
-    age: int
-    neurodivergences: str
-    learning_style: str
+    if "age" not in data or not isinstance(data["age"], int) or data["age"] <= 0:
+        errors.append("Campo 'age' é obrigatório e deve ser inteiro positivo.")
+
+    if "neurodivergences" not in data or not isinstance(data["neurodivergences"], str):
+        errors.append("Campo 'neurodivergences' é obrigatório e deve ser string.")
+
+    if "learning_style" not in data or not isinstance(data["learning_style"], str):
+        errors.append("Campo 'learning_style' é obrigatório e deve ser string.")
+
+    return errors

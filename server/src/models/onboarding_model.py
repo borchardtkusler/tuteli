@@ -1,14 +1,10 @@
-from sqlalchemy import Column, String, Integer
-from sqlalchemy.ext.declarative import declarative_base
-import uuid
+from server.src.database import db
 
-Base = declarative_base()
+class Onboarding(db.Model):
+    __tablename__ = "onboarding"
 
-class Onboarding(Base):
-    __tablename__ = "onboardings"
-
-    id = Column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
-    name = Column(String, nullable=False)
-    age = Column(Integer, nullable=False)
-    neurodivergences = Column(String, nullable=False)
-    learning_style = Column(String, nullable=False)
+    id = db.Column(db.Integer, primary_key=True, autoincrement=True)
+    name = db.Column(db.String(100), nullable=False)
+    age = db.Column(db.Integer, nullable=False)
+    neurodivergences = db.Column(db.Text, nullable=False)
+    learning_style = db.Column(db.String(100), nullable=False)

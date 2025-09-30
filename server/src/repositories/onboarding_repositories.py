@@ -1,12 +1,13 @@
-from sqlalchemy.orm import Session
-from src.models.onboarding_model import Onboarding
+from server.src.models.onboarding_model import Onboarding
+from server.src.database import db
 
-class OnboardingRepository:
-    def __init__(self, db: Session):
-        self.db = db
-
-    def save(self, onboarding: Onboarding) -> Onboarding:
-        self.db.add(onboarding)
-        self.db.commit()
-        self.db.refresh(onboarding)
-        return onboardings
+def save_onboarding(data):
+    obj = Onboarding(
+        name=data["name"],
+        age=data["age"],
+        neurodivergences=data["neurodivergences"],
+        learning_style=data["learning_style"]
+    )
+    db.session.add(obj)
+    db.session.commit()
+    return obj
