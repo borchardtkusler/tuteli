@@ -1,3 +1,4 @@
+import { useNavigation } from '@react-navigation/native';
 import { DefaultBackground } from 'components/background/DefaultBackground';
 import { Header } from 'components/ui/header/Header';
 import { Title } from 'components/ui/typography';
@@ -28,7 +29,14 @@ const mockMinigames: Minigame[] = [
 	},
 ];
 
+const redirectPage: Record<Minigame['type'], string> = {
+	flashcard: 'Flashcard',
+	quiz: 'Quiz',
+};
+
 const Minigames = () => {
+	const navigation = useNavigation();
+
 	const renderIcon = (type: Minigame['type']) => {
 		if (type === 'quiz') {
 			return <Brain size={130} color="#DE493B" strokeWidth={0.5} />;
@@ -44,7 +52,15 @@ const Minigames = () => {
 					<FlatList
 						data={mockMinigames}
 						renderItem={({ item }) => (
-							<View className="mx-2 mb-6 flex-1 items-center justify-center rounded-2xl bg-white p-6 shadow">
+							<TouchableOpacity
+								className="mx-2 mb-6 flex-1 items-center justify-center rounded-2xl bg-neutrals-100 p-6 shadow"
+								onPress={() => {
+									navigation.navigate(
+										redirectPage[
+											item.type
+										]
+									);
+								}}>
 								<View className="mb-4">
 									{renderIcon(item.type)}
 								</View>
@@ -68,7 +84,7 @@ const Minigames = () => {
 										color="#DE493B"
 									/>
 								</TouchableOpacity>
-							</View>
+							</TouchableOpacity>
 						)}
 					/>
 				</View>
@@ -77,4 +93,4 @@ const Minigames = () => {
 	);
 };
 
-export { Minigames };
+export default Minigames;
