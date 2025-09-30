@@ -17,6 +17,7 @@ export interface CreateMessageData {
 	sender: SenderType;
 	content: string;
 	chatId: string;
+	createdAt?: Date;
 	files?: File[];
 }
 

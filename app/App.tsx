@@ -14,11 +14,14 @@ import { useFonts } from 'expo-font';
 import { MD3DarkTheme, MD3LightTheme, Provider as PaperProvider } from 'react-native-paper';
 
 export default function App() {
+	//DEBUG
+	const deleteForTest = false; //True para limpar o banco
+	const createTestUser = false; //True para criar um novo user a cada execução
+
 	const colorScheme = useColorScheme();
 	const paperTheme = colorScheme === 'dark' ? MD3DarkTheme : MD3LightTheme;
-	const { setCurrentUser } = useUserStore();
+	const { setCurrentUser, createUser } = useUserStore();
 	const [userInitialized, setUserInitialized] = useState(false);
-	const deleteForTest = false;
 
 	const [fontsLoaded] = useFonts({
 		'Montserrat-Regular': require('./assets/fonts/Montserrat-Regular.ttf'),
@@ -41,28 +44,37 @@ export default function App() {
 
 	useEffect(() => {
 		const initializeDefaultUser = async () => {
-			if (userInitialized) {
+			if (userInitialized || !migrationsLoaded) {
 				return;
 			}
 
 			setUserInitialized(true);
 
 			try {
+				if (createTestUser) {
+					const testUser = await createUser({
+						name: 'Pedro',
+						id: 'test-user-' + Date.now(),
+						age: 21,
+					});
+					if (testUser) {
+						setCurrentUser(testUser);
+						return;
+					}
+				}
+
 				const existingUser = await databaseService.users.GetUnicUser();
 				if (existingUser) {
 					setCurrentUser(existingUser);
-					console.log('Usuário existente carregado:', existingUser);
 					return;
 				}
 			} catch (error) {
-				console.error('Erro ao carregar usuário existente:', error);
+				console.log(error);
 			}
 		};
 
-		if (migrationsLoaded && !userInitialized) {
-			initializeDefaultUser();
-		}
-	}, [migrationsLoaded, setCurrentUser, userInitialized]);
+		initializeDefaultUser();
+	}, [migrationsLoaded, userInitialized, createTestUser]);
 
 	useEffect(() => {
 		const deleteDatabaseForTesting = async () => {
