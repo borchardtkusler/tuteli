@@ -20,8 +20,13 @@ const Chat = ({ route }: { route?: { params?: { chatName?: string } } }) => {
 	const [isSending, setIsSending] = useState(false);
 	const { currentUser } = useUserStore();
 
-	const { currentChat, currentChatMessages, createMessage, refreshCurrentChat } =
-		useChatStore();
+	const {
+		currentChat,
+		currentChatMessages,
+		createMessage,
+		refreshCurrentChat,
+		getAIMessagesContext,
+	} = useChatStore();
 
 	useEffect(() => {
 		if (currentChat) {
@@ -43,9 +48,12 @@ const Chat = ({ route }: { route?: { params?: { chatName?: string } } }) => {
 				chatId: currentChat.id,
 			});
 
-			// Chama o ChatService para obter resposta da IA (mock)
+			// Busca o contexto das mensagens da IA (primeira + últimas 4)
+			const content = getAIMessagesContext();
+
 			const aiResponse = await ChatService.sendMessage({
 				message: message,
+				content: content,
 				userId: currentUser?.id || undefined,
 			});
 

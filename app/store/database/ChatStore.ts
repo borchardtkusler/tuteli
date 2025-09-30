@@ -31,6 +31,7 @@ interface ChatStoreActions {
 	clearCurrentChat: () => void;
 
 	getLastAIMessages: (limit?: number) => Message[];
+	getAIMessagesContext: () => string[];
 	getChatById: (chatId: string) => Chat | undefined;
 
 	createChat: (chatData: CreateChatData) => Promise<Chat | null>;
@@ -147,6 +148,36 @@ export const useChatStore = create<ChatStore>()(
 					.filter((msg) => msg.sender === 'ai')
 					.slice(-limit)
 					.reverse();
+			},
+
+			getAIMessagesContext: () => {
+				const messages = get().currentChatMessages;
+				
+				// Busca todas as mensagens da IA ordenadas cronologicamente
+				const allAIMessages = messages
+					.filter(msg => msg.sender === 'ai')
+					.sort((a, b) => {
+						const dateA = a.createdAt instanceof Date ? a.createdAt : new Date(a.createdAt);
+						const dateB = b.createdAt instanceof Date ? b.createdAt : new Date(b.createdAt);
+						return dateA.getTime() - dateB.getTime(); // Ordem cronológica
+					});
+
+				const content: string[] = [];
+				
+				// Sempre adiciona a PRIMEIRA mensagem da IA (mais antiga)
+				if (allAIMessages.length > 0) {
+					content.push(allAIMessages[0].content);
+				}
+				
+				// Adiciona as últimas 4 mensagens da IA (evitando duplicatas)
+				const lastAIMessages = get().getLastAIMessages(4);
+				lastAIMessages.forEach(msg => {
+					if (!content.includes(msg.content)) {
+						content.push(msg.content);
+					}
+				});
+
+				return content;
 			},
 
 			getChatById: (chatId: string) =>

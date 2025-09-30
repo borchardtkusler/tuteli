@@ -4,6 +4,7 @@ export interface ChatResponse {
 
 export interface ChatRequest {
 	message: string;
+	content: string[]; 
 	userId?: string;
 }
 
@@ -12,7 +13,7 @@ export class ChatService {
 
 	/**
 	 * Mock da requisição HTTP para envio de mensagem e resposta da IA
-	 * @param request - Dados da mensagem (message, chatId, userId)
+	 * @param request - Dados da mensagem (message, content com contexto das últimas 5 mensagens da IA, userId)
 	 * @returns Promise com responseText da IA
 	 */
 	static async sendMessage(request: ChatRequest): Promise<ChatResponse> {
