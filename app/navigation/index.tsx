@@ -8,15 +8,16 @@ import { useUserStore } from '../store/database/UserStore';
 import Onboarding from '../screens/Onboarding';
 import Upload from '../screens/Upload';
 import Chat from '../screens/Chat';
-import { Congrats, Flashcard } from 'screens/minigames';
+import { Congrats, Flashcard, Minigames } from 'screens/minigames';
 
 /* Define the types for the navigation stack */
 export type RootStackParamList = {
-  Onboarding: undefined;
-  Upload: undefined;
-  Chat: { chatName: string };
-  Flashcard: undefined;
-  Congrats: { score?: number }; 
+	Onboarding: undefined;
+	Upload: undefined;
+	Chat: { chatName: string };
+	Flashcard: undefined;
+	Congrats: { score?: number };
+	Minigames: undefined;
 };
 
 export default function AppNavigation() {
@@ -42,6 +43,7 @@ export default function AppNavigation() {
 			Chat,
 			Flashcard,
 			Congrats,
+			Minigames,
 		},
 		initialRouteName: currentUser ? 'Upload' : 'Onboarding',
 		screenOptions: {

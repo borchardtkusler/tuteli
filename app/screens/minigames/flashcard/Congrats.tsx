@@ -18,8 +18,7 @@ const Congrats = () => {
 	};
 
 	const handleGoMenu = () => {
-		// TODO: Adicionar navegação para o menu de jogos
-		navigation.navigate('Upload');
+		navigation.navigate('Minigames');
 	};
 
 	return (
