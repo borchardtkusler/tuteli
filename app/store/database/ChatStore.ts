@@ -31,6 +31,7 @@ interface ChatStoreActions {
 	clearCurrentChat: () => void;
 
 	getLastAIMessages: (limit?: number) => Message[];
+	getAIMessagesContext: () => string[];
 	getChatById: (chatId: string) => Chat | undefined;
 
 	createChat: (chatData: CreateChatData) => Promise<Chat | null>;
@@ -89,11 +90,10 @@ export const useChatStore = create<ChatStore>()(
 
 				try {
 					let chat = get().chats.find((c) => c.id === chatId);
+
 					if (!chat) {
-						const foundChat =
-							await databaseService.chats.findById(
-								chatId
-							);
+						const foundChat = await databaseService.chats.findById(chatId);
+
 						if (!foundChat) {
 							throw new Error('Chat not found');
 						}
@@ -150,6 +150,36 @@ export const useChatStore = create<ChatStore>()(
 					.reverse();
 			},
 
+			getAIMessagesContext: () => {
+				const messages = get().currentChatMessages;
+				
+				// Busca todas as mensagens da IA ordenadas cronologicamente
+				const allAIMessages = messages
+					.filter(msg => msg.sender === 'ai')
+					.sort((a, b) => {
+						const dateA = a.createdAt instanceof Date ? a.createdAt : new Date(a.createdAt);
+						const dateB = b.createdAt instanceof Date ? b.createdAt : new Date(b.createdAt);
+						return dateA.getTime() - dateB.getTime(); // Ordem cronológica
+					});
+
+				const content: string[] = [];
+				
+				// Sempre adiciona a PRIMEIRA mensagem da IA (mais antiga)
+				if (allAIMessages.length > 0) {
+					content.push(allAIMessages[0].content);
+				}
+				
+				// Adiciona as últimas 4 mensagens da IA (evitando duplicatas)
+				const lastAIMessages = get().getLastAIMessages(4);
+				lastAIMessages.forEach(msg => {
+					if (!content.includes(msg.content)) {
+						content.push(msg.content);
+					}
+				});
+
+				return content;
+			},
+
 			getChatById: (chatId: string) =>
 				get().chats.find((chat) => chat.id === chatId),
 
@@ -189,8 +219,8 @@ export const useChatStore = create<ChatStore>()(
 						// }
 					}
 
-					const chat =
-						await databaseService.chats.create(finalChatData);
+					const chat = await databaseService.chats.create(finalChatData);
+
 					if (chat) {
 						set((state) => ({
 							chats: [...state.chats, chat],
@@ -306,6 +336,7 @@ export const useChatStore = create<ChatStore>()(
 							],
 						}));
 					}
+					console.log(message);
 					return message;
 				} catch (error) {
 					set({
@@ -314,6 +345,7 @@ export const useChatStore = create<ChatStore>()(
 								? error.message
 								: 'Error creating message',
 					});
+					console.log(error);
 					return null;
 				}
 			},
