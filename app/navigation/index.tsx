@@ -8,11 +8,13 @@ import { useUserStore } from '../store/database/UserStore';
 import Onboarding from '../screens/Onboarding';
 import Upload from '../screens/Upload';
 import Chat from '../screens/Chat';
+import Register from '../screens/Register';
 import { Congrats, Flashcard } from 'screens/minigames';
 
 /* Define the types for the navigation stack */
 export type RootStackParamList = {
   Onboarding: undefined;
+  Register: undefined;
   Upload: undefined;
   Chat: { chatName: string };
   Flashcard: undefined;
@@ -38,6 +40,7 @@ export default function AppNavigation() {
 	const StackWithInitialRoute = createStackNavigator<RootStackParamList>({
 		screens: {
 			Onboarding,
+			Register,
 			Upload,
 			Chat,
 			Flashcard,
