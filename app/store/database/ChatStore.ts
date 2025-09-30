@@ -89,11 +89,10 @@ export const useChatStore = create<ChatStore>()(
 
 				try {
 					let chat = get().chats.find((c) => c.id === chatId);
+
 					if (!chat) {
-						const foundChat =
-							await databaseService.chats.findById(
-								chatId
-							);
+						const foundChat = await databaseService.chats.findById(chatId);
+
 						if (!foundChat) {
 							throw new Error('Chat not found');
 						}
@@ -189,8 +188,8 @@ export const useChatStore = create<ChatStore>()(
 						// }
 					}
 
-					const chat =
-						await databaseService.chats.create(finalChatData);
+					const chat = await databaseService.chats.create(finalChatData);
+
 					if (chat) {
 						set((state) => ({
 							chats: [...state.chats, chat],
@@ -306,6 +305,7 @@ export const useChatStore = create<ChatStore>()(
 							],
 						}));
 					}
+					console.log(message);
 					return message;
 				} catch (error) {
 					set({
@@ -314,6 +314,7 @@ export const useChatStore = create<ChatStore>()(
 								? error.message
 								: 'Error creating message',
 					});
+					console.log(error);
 					return null;
 				}
 			},

@@ -26,7 +26,7 @@ export const chats = sqliteTable('chats', {
 
 export const messages = sqliteTable('messages', {
 	id: text('id').primaryKey(),
-	createdAt: integer('created_at', { mode: 'timestamp' }).notNull(),
+	createdAt: integer('created_at').notNull(),
 
 	sender: text('sender', {
 		enum: ['ai', 'user'],
