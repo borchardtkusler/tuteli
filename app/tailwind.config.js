@@ -31,14 +31,16 @@ module.exports = {
 					300: '#767676',
 					400: '#180F1D',
 				},
-				default: {
-					100: '#BBE3FF',
-				},
-				success: {
-					100: '#D0F7DD',
-				},
-				error: {
-					100: '#F7D0D0',
+				support: {
+					default: {
+						100: '#BBE3FF',
+					},
+					success: {
+						100: '#D0F7DD',
+					},
+					error: {
+						100: '#F7D0D0',
+					},
 				},
 			},
 			fontSize: {
