@@ -15,13 +15,6 @@
       "when": 1759023644350,
       "tag": "0001_robust_ender_wiggin",
       "breakpoints": true
-    },
-    {
-      "idx": 2,
-      "version": "6",
-      "when": 1759089818271,
-      "tag": "0002_special_magus",
-      "breakpoints": true
     }
   ]
 }

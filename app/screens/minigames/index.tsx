@@ -1,4 +1,3 @@
-import Congrats from './flashcard/Congrats';
-import Flashcard from './flashcard/Flashcard';
-
-export { Flashcard, Congrats };
+export { default as Flashcard } from './flashcard/Flashcard';
+export { default as Congrats } from './flashcard/Congrats';
+export { default as Minigames } from './Minigames';

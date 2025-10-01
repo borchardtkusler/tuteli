@@ -1,15 +1,18 @@
-import { createStaticNavigation } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
+import { NavigationContainer } from '@react-navigation/native';
 import { useFonts } from 'expo-font';
-import { View, Text } from 'react-native';
-import { useUserStore } from '../store/database/UserStore';
+import { View, ActivityIndicator } from 'react-native';
+import { useEffect, useState, useCallback } from 'react'; // Adicionado useCallback
 
-/* Import screens' components here */
+import { useUserStore } from '../store/database/UserStore';
+import { useChatStore } from '../store/database/ChatStore';
+import { databaseService } from '../database/services/DatabaseService';
+
 import Onboarding from '../screens/Onboarding';
 import Upload from '../screens/Upload';
 import Chat from '../screens/Chat';
 import Register from '../screens/Register';
-import { Congrats, Flashcard } from 'screens/minigames';
+import { Congrats, Flashcard, Minigames } from 'screens/minigames';
 
 /* Define the types for the navigation stack */
 export type RootStackParamList = {
@@ -19,39 +22,69 @@ export type RootStackParamList = {
   Chat: { chatName: string };
   Flashcard: undefined;
   Congrats: { score?: number }; 
-};
+  Minigames: undefined;};
+
+const Stack = createStackNavigator<RootStackParamList>();
 
 export default function AppNavigation() {
 	const { currentUser } = useUserStore();
+	const { setCurrentChat } = useChatStore();
+	const [initialRoute, setInitialRoute] = useState<keyof RootStackParamList | null>(null);
+
 	const [fontsLoaded] = useFonts({
-		// Load custom fonts here
 		'Montserrat-Regular': require('../assets/fonts/Montserrat-Regular.ttf'),
 		'Montserrat-Bold': require('../assets/fonts/Montserrat-Bold.ttf'),
 	});
 
-	if (!fontsLoaded) {
+	const determineInitialRoute = useCallback(async (): Promise<keyof RootStackParamList> => {
+		if (!currentUser) return 'Onboarding';
+
+		try {
+			const defaultFolder = await databaseService.folders.getOrCreateDefault(
+				currentUser.id
+			);
+			if (!defaultFolder) return 'Upload';
+
+			const chats = await databaseService.chats.findByFolderId(defaultFolder.id);
+
+			if (!chats || chats.length === 0) return 'Upload';
+
+			await setCurrentChat(chats[0].id);
+			return 'Chat';
+		} catch (error) {
+			return 'Upload';
+		}
+	}, [currentUser, setCurrentChat]);
+
+	useEffect(() => {
+		const initialize = async () => {
+			if (fontsLoaded) {
+				const route = await determineInitialRoute();
+				setInitialRoute(route);
+			}
+		};
+		initialize();
+	}, [fontsLoaded, determineInitialRoute]);
+
+	if (!fontsLoaded || !initialRoute) {
 		return (
 			<View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-				<Text>Loading Fonts...</Text>
+				<ActivityIndicator size="large" />
 			</View>
 		);
 	}
 
-	const StackWithInitialRoute = createStackNavigator<RootStackParamList>({
-		screens: {
-			Onboarding,
-			Register,
-			Upload,
-			Chat,
-			Flashcard,
-			Congrats,
-		},
-		initialRouteName: currentUser ? 'Upload' : 'Onboarding',
-		screenOptions: {
-			headerShown: false,
-		},
-	});
-
-	const Navigation = createStaticNavigation(StackWithInitialRoute);
-	return <Navigation />;
+	return (
+		<NavigationContainer>
+			<Stack.Navigator
+				initialRouteName={initialRoute}
+				screenOptions={{ headerShown: false }}>
+				<Stack.Screen name="Onboarding" component={Onboarding} />
+				<Stack.Screen name="Register" component={Register} />
+				<Stack.Screen name="Upload" component={Upload} />
+				<Stack.Screen name="Chat" component={Chat} />
+				<Stack.Screen name="Minigames" component={Minigames} />
+			</Stack.Navigator>
+		</NavigationContainer>
+	);
 }
