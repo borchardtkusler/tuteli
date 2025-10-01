@@ -10,11 +10,13 @@ import { TextInputField } from 'components/ui/form/TextInputField';
 import { DefaultBackground } from 'components/background/DefaultBackground';
 import { ShortcutCard, ShortcutItem } from 'components/ui/chat/ShortcutCard';
 import { Body } from 'components/ui/typography';
+import { useNavigation } from '@react-navigation/native';
 import { useChatStore } from 'store/database/ChatStore';
 import { ChatService } from '../services/ChatService';
 import { useUserStore } from 'store/database/UserStore';
 
 const Chat = ({ route }: { route?: { params?: { chatName?: string } } }) => {
+	const navigator = useNavigation();
 	const scrollRef = useRef<ScrollView | null>(null);
 	const [newMessage, setNewMessage] = useState('');
 	const [isSending, setIsSending] = useState(false);
@@ -175,7 +177,7 @@ const Chat = ({ route }: { route?: { params?: { chatName?: string } } }) => {
 						<View className="absolute -top-16 right-0">
 							<FAB
 								size="medium"
-								className="bg-[#A08794]"
+								className="bg-brown-100"
 								color="black"
 								mode="elevated"
 								icon={({ color, size }) => (
@@ -184,7 +186,11 @@ const Chat = ({ route }: { route?: { params?: { chatName?: string } } }) => {
 										size={size}
 									/>
 								)}
-								onPress={() => {}}
+								onPress={() => {
+									navigator.navigate(
+										'Minigames'
+									);
+								}}
 							/>
 						</View>
 						<FlatList
