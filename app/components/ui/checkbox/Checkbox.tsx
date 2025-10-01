@@ -15,6 +15,7 @@ type Props = {
 	onChange?: (checked: boolean) => void;
 	disabled?: boolean;
 	className?: string;
+	icon?: React.ReactNode;
 };
 
 export function Checkbox({
@@ -25,6 +26,7 @@ export function Checkbox({
 	onChange,
 	disabled,
 	className,
+	icon,
 }: Props) {
 	const [internalChecked, setInternalChecked] = React.useState<boolean>(!!defaultChecked);
 	const isControlled = typeof checkedProp === 'boolean';
@@ -68,9 +70,16 @@ export function Checkbox({
 					style={{ width: 20, height: 20 }}
 					className={boxClasses}></View>
 
-				<Body size="lg" weight="regular" className={labelColorClass}>
-					{label}
-				</Body>
+				<View className="flex-row items-center gap-2">
+					{icon && (
+						<View className="justify-center items-center">
+							{icon}
+						</View>
+					)}
+					<Body size="lg" weight="regular" className={labelColorClass}>
+						{label}
+					</Body>
+				</View>
 			</Pressable>
 		</View>
 	);
