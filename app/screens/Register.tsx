@@ -1,9 +1,15 @@
 import { useState } from 'react';
 import { View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import { 
+    Book, 
+    ImageIcon,
+    MessageSquare,
+    Gamepad2
+} from 'lucide-react-native';
 import { TextInputField } from 'components/ui/form/TextInputField';
 import { Button } from 'components/ui/button/Button';
-import { Body, Subtitle, Title } from 'components/ui/typography';
+import { Body, Title } from 'components/ui/typography';
 import { DefaultBackground } from 'components/background/DefaultBackground';
 import { Checkbox } from 'components/ui/checkbox/Checkbox';
 import { useUserStore } from 'store/database/UserStore';
@@ -106,6 +112,16 @@ const BodyAprendizado = ({ selected, setSelected }: BodyAprendizadoProps) => {
         }
     };
     
+    const getLearningStyleIcon = (key: string) => {
+        const iconMap = {
+            'VISUAL': <ImageIcon size={18} />,
+            'AUDITORY': <MessageSquare size={18} />,
+            'READING': <Book size={18} />,
+            'KINESTHETIC': <Gamepad2 size={18} />,
+        };
+        return iconMap[key as keyof typeof iconMap];
+    };
+    
     const learningStyles = Object.entries(LearningStyleIds);
     return (
         <View className="flex flex-col gap-5 w-full">
@@ -117,6 +133,7 @@ const BodyAprendizado = ({ selected, setSelected }: BodyAprendizadoProps) => {
                     checked={selected === id}
                     onChange={(checked) => toggle(id, checked)}
                     className="w-full"
+                    icon={getLearningStyleIcon(key)}
                 />
             ))}
         </View>
