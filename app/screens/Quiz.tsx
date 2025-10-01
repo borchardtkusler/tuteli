@@ -1,6 +1,9 @@
 import { useState } from 'react';
-import { View, Text, TouchableOpacity, SafeAreaView, ScrollView } from 'react-native';
+import { View, SafeAreaView, ScrollView } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import { Button } from 'components/ui/button/Button';
+import { Subtitle } from 'components/ui/typography';
+import { Body } from 'components/ui/typography';
 import { DefaultBackground } from 'components/background/DefaultBackground';
 import { Header } from 'components/ui/header/Header';
 import { QuizOption } from 'components/ui/quiz/QuizOption';
@@ -68,7 +71,7 @@ const QUESTIONS = [
 const TOTAL_QUESTIONS = QUESTIONS.length;
 
 // To be used in Quiz final screen to show results
-export let finalScore = 0; 
+export let finalScore = 0;
 
 const Quiz = () => {
 	const [current, setCurrent] = useState(0);
@@ -83,7 +86,7 @@ const Quiz = () => {
 		if (!revealed) setSelected(idx);
 	};
 
-	const handleResponderOuContinuar = () => {
+	const handleConfirmButton = () => {
 		if (!revealed) {
 			if (selected === null) return;
 			setRevealed(true);
@@ -115,13 +118,13 @@ const Quiz = () => {
 			<SafeAreaView className="flex-1">
 				<Header title="QUIZ" showBack />
 				{/* Progress bar */}
-				<View className="mt-4 flex-row items-center justify-between px-6">
-					<Text className="text-base font-semibold text-blue-900">
+				<View className="mt-4 flex-col px-6">
+					<Body size="sm" weight="regular" className="mb-1 self-end text-blue-900">
 						{current + 1}/{TOTAL_QUESTIONS}
-					</Text>
-					<View className="ml-4 h-3 flex-1 overflow-hidden rounded-full bg-white">
+					</Body>
+					<View className="h-4 w-full overflow-hidden rounded-full bg-white">
 						<View
-							className="h-3 rounded-full bg-blue-900"
+							className="h-4 rounded-full bg-blue-900"
 							style={{
 								width: `${((current + 1) / TOTAL_QUESTIONS) * 100}%`,
 							}}
@@ -130,15 +133,15 @@ const Quiz = () => {
 				</View>
 
 				{/* Question */}
-				<View className="mx-4 mb-6 mt-6 rounded-xl bg-white p-4 shadow-md">
-					<Text className="text-center text-lg font-semibold text-blue-900">
+				<View className="mx-4 mb-6 mt-2 rounded-xl bg-white p-4 shadow-md">
+					<Subtitle size="md" weight="semibold" className="text-center text-blue-900">
 						{currentQuestion.question}
-					</Text>
+					</Subtitle>
 				</View>
 
 				{/* Options */}
 				<ScrollView className="px-4">
-					<View className="flex flex-col gap-1">
+					<View className="mb-8 flex flex-col gap-1">
 						{visibleOptions.map((opt, idx) => (
 							<QuizOption
 								key={idx}
@@ -163,18 +166,14 @@ const Quiz = () => {
 							/>
 						))}
 					</View>
-					<TouchableOpacity
-						className={`mt-2 rounded-lg py-4 ${
-							!revealed && selected === null
-								? 'bg-gray-400'
-								: 'bg-blue-900'
-						}`}
+					<Button
+						size="md"
+						variant="primary"
+						radius={8}
 						disabled={!revealed && selected === null}
-						onPress={handleResponderOuContinuar}>
-						<Text className="text-center text-lg font-semibold text-white">
-							{revealed ? 'Continuar' : 'Responder'}
-						</Text>
-					</TouchableOpacity>
+						onPress={handleConfirmButton}>
+						{revealed ? 'Continuar' : 'Responder'}
+					</Button>
 				</ScrollView>
 			</SafeAreaView>
 		</DefaultBackground>

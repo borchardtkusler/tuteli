@@ -16,10 +16,8 @@ type Message = {
 	text: string;
 	author: 'user' | 'chat';
 };
-import { useNavigation } from '@react-navigation/native';
 
 const Chat = ({ route }: { route: { params: { chatName: string } } }) => {
-  	const navigation = useNavigation();
   	const { chatName } = route.params;
 	const scrollRef = useRef<ScrollView | null>(null);
 	const [newMessage, setNewMessage] = useState('');
@@ -107,7 +105,7 @@ const Chat = ({ route }: { route: { params: { chatName: string } } }) => {
 								color="black"
 								mode="elevated"
 								icon={({ color, size }) => <Gamepad2 color={color} size={size} />}
-								onPress={() => navigation.navigate('Quiz')}
+								onPress={() => {}}
 							/>
 						</View>
 						<FlatList

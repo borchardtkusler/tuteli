@@ -51,6 +51,7 @@ const QuizOption = ({
 			layout={Layout.springify()}
 			entering={FadeIn.duration(300)}
 			exiting={FadeOut.duration(200)}>
+			{/* Option Text */}
 			<Body
 				size="lg"
 				weight="regular"
