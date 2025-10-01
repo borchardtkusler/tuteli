@@ -39,18 +39,18 @@ const BodyCadastro = ({ name, setName, age, setAge }: BodyCadastroProps) => {
 
     return (
         <View className="w-full flex flex-col gap-3">
-            <Subtitle size="md" weight="semibold" className="text-left">
+            <Title size="sm" weight="semibold" className="text-left">
                 Nome
-            </Subtitle>
+            </Title>
             <TextInputField
                 placeholder="Digite seu nome"
                 className="w-full rounded-sm border border-gray-300 mb-3" 
                 value={name} 
                 onChange={setName} 
             />
-            <Subtitle size="md" weight="semibold" className="text-left">
+            <Title size="sm" weight="semibold" className="text-left">
                 Idade
-            </Subtitle>
+            </Title>
             <TextInputField
                 placeholder="Digite sua idade"
                 keyboardType="numeric"
