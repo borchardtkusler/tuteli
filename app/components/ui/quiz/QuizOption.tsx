@@ -1,4 +1,4 @@
-import { Pressable, View, ScrollView } from 'react-native';
+import { Pressable, View} from 'react-native';
 import { twMerge } from 'tailwind-merge';
 import { Body } from '../typography';
 import Animated, { FadeIn, FadeOut, Layout, ZoomIn, ZoomOut } from 'react-native-reanimated';
@@ -29,14 +29,14 @@ const QuizOption = ({
 }: QuizOptionProps) => {
 	const bgColor =
 		!revealed && isSelected
-			? 'bg-blue-100'
+			? 'bg-default-100'
 			: revealed && isSelected && isCorrect
-				? 'bg-green-100'
+				? 'bg-success-100'
 				: revealed && isSelected && !isCorrect
-					? 'bg-red-100'
+					? 'bg-error-100'
 					: revealed && !isSelected && isCorrect
-						? 'bg-green-100'
-						: 'bg-white';
+						? 'bg-success-100'
+						: 'bg-neutrals-100';
 
 	const shadow = 'shadow-lg shadow-black';
 	const textColor = 'text-neutrals-900';
@@ -55,7 +55,7 @@ const QuizOption = ({
 			<Body
 				size="lg"
 				weight="regular"
-				className={twMerge(textColor, 'text-center')}
+				className={'text-center'}
 				numberOfLines={isSelected ? undefined : 2}
 				ellipsizeMode="tail">
 				{text}

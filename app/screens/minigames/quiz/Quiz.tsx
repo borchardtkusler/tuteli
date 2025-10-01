@@ -119,12 +119,12 @@ const Quiz = () => {
 				<Header title="QUIZ" showBack />
 				{/* Progress bar */}
 				<View className="mt-4 flex-col px-6">
-					<Body size="sm" weight="regular" className="mb-1 self-end text-blue-900">
+					<Body size="sm" weight="regular" className="mb-1 self-end text-blue-300">
 						{current + 1}/{TOTAL_QUESTIONS}
 					</Body>
-					<View className="h-4 w-full overflow-hidden rounded-full bg-white">
+					<View className="h-4 w-full overflow-hidden rounded-full bg-neutrals-100">
 						<View
-							className="h-4 rounded-full bg-blue-900"
+							className="h-4 rounded-full bg-blue-300"
 							style={{
 								width: `${((current + 1) / TOTAL_QUESTIONS) * 100}%`,
 							}}
@@ -133,7 +133,7 @@ const Quiz = () => {
 				</View>
 
 				{/* Question */}
-				<View className="mx-4 mt-2 rounded-xl bg-white p-4 shadow-md">
+				<View className="mx-4 mt-2 rounded-xl bg-neutrals-100 p-4 shadow-md">
 					<Subtitle size="md" weight="semibold" className="text-center text-blue-900">
 						{currentQuestion.question}
 					</Subtitle>
