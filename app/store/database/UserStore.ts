@@ -13,7 +13,6 @@ interface UserStoreState {
 
 interface UserStoreActions {
 	getCurrentUser: () => User | null;
-
 	setCurrentUser: (user: User | null) => void;
 	loadCurrentUser: (userId: string) => Promise<void>;
 	createUser: (userData: CreateUserData) => Promise<User | null>;
