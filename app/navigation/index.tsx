@@ -12,17 +12,19 @@ import Onboarding from '../screens/Onboarding';
 import Upload from '../screens/Upload';
 import Chat from '../screens/Chat';
 import Register from '../screens/Register';
-import { Congrats, Flashcard, Minigames } from 'screens/minigames';
+import { Congrats, Flashcard, Minigames, Quiz } from 'screens/minigames';
 
 /* Define the types for the navigation stack */
 export type RootStackParamList = {
-  Onboarding: undefined;
-  Register: undefined;
-  Upload: undefined;
-  Chat: { chatName: string };
-  Flashcard: undefined;
-  Congrats: { score?: number }; 
-  Minigames: undefined;};
+	Onboarding: undefined;
+	Register: undefined;
+	Upload: undefined;
+	Chat: { chatName: string };
+	Flashcard: undefined;
+	Congrats: { score?: number };
+	Minigames: undefined;
+	Quiz: undefined;
+};
 
 const Stack = createStackNavigator<RootStackParamList>();
 
@@ -52,6 +54,7 @@ export default function AppNavigation() {
 			await setCurrentChat(chats[0].id);
 			return 'Chat';
 		} catch (error) {
+			console.error('Error determining initial route:', error);
 			return 'Upload';
 		}
 	}, [currentUser, setCurrentChat]);
@@ -84,6 +87,9 @@ export default function AppNavigation() {
 				<Stack.Screen name="Upload" component={Upload} />
 				<Stack.Screen name="Chat" component={Chat} />
 				<Stack.Screen name="Minigames" component={Minigames} />
+				<Stack.Screen name="Flashcard" component={Flashcard} />
+				<Stack.Screen name="Quiz" component={Quiz} />
+				<Stack.Screen name="Congrats" component={Congrats} />
 			</Stack.Navigator>
 		</NavigationContainer>
 	);
