@@ -109,7 +109,7 @@ const Onboarding = () => {
 					radius={8}
 					size="md"
 					variant="primary"
-					onPress={() => navigation.navigate('Register' as never)}>
+					onPress={() => navigation.navigate('Upload' as never)}>
 					Vamos começar!
 				</Button>
 			),
