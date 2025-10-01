@@ -215,7 +215,7 @@ const Register = () => {
             ),
             description: (
                 <Body size="lg" weight="regular" className="text-center">
-                    Selecione uma ou mais opções que você gostaria de melhorar.
+                    Pode selecionar mais de uma opção.
                 </Body>
             ),
             body: (
