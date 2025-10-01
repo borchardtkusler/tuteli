@@ -1,15 +1,7 @@
-import { Pressable, View } from 'react-native';
+import { Pressable, View, ScrollView } from 'react-native';
 import { twMerge } from 'tailwind-merge';
 import { Body } from '../typography';
-import Animated, {
-	FadeIn,
-	FadeOut,
-	Layout,
-	SlideInDown,
-	SlideOutUp,
-	ZoomIn,
-	ZoomOut,
-} from 'react-native-reanimated';
+import Animated, { FadeIn, FadeOut, Layout, ZoomIn, ZoomOut } from 'react-native-reanimated';
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 const AnimatedView = Animated.createAnimatedComponent(View);
@@ -46,7 +38,7 @@ const QuizOption = ({
 						? 'bg-green-100'
 						: 'bg-white';
 
-	const shadow = 'shadow-lg';
+	const shadow = 'shadow-lg shadow-black';
 	const textColor = 'text-neutrals-900';
 
 	return (
@@ -59,18 +51,30 @@ const QuizOption = ({
 			layout={Layout.springify()}
 			entering={FadeIn.duration(300)}
 			exiting={FadeOut.duration(200)}>
-			<Body size="lg" weight="regular" className={twMerge(textColor)}>
+			<Body
+				size="lg"
+				weight="regular"
+				className={twMerge(textColor)}
+				numberOfLines={isSelected ? undefined : 2}
+				ellipsizeMode="tail">
 				{text}
 			</Body>
 
+			{/* Explanation */}
 			{revealed && isCorrect && explanation && (
 				<AnimatedView
 					className="mt-2"
 					entering={ZoomIn.duration(400).delay(200)}
 					layout={Layout.springify()}>
-					<Body size="sm" weight="regular">
-						{explanation}
-					</Body>
+					<ScrollView
+						showsVerticalScrollIndicator={true}
+						contentContainerStyle={{ flexGrow: 1 }}
+						style={{ maxHeight: 80 }}
+					>
+						<Body size="sm" weight="regular">
+							{explanation}
+						</Body>
+					</ScrollView>
 				</AnimatedView>
 			)}
 		</AnimatedPressable>

@@ -7,9 +7,7 @@ import { View, Text } from 'react-native';
 import Onboarding from '../screens/Onboarding';
 import Upload from '../screens/Upload';
 import Chat from '../screens/Chat';
-
-/* Import test screens here */
-import QuizOptionTest from 'screens/QuizTest';
+import Quiz from 'screens/Quiz';
 
 /* Add screens to the navigator */
 const Stack = createStackNavigator({
@@ -17,7 +15,7 @@ const Stack = createStackNavigator({
 		Onboarding,
 		Upload,
 		Chat,
-		QuizOptionTest, //test screen
+		Quiz,
 	},
 	initialRouteName: 'Onboarding',
 	screenOptions: {
