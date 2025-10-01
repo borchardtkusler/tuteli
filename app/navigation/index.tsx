@@ -11,7 +11,7 @@ import { databaseService } from '../database/services/DatabaseService';
 import Onboarding from '../screens/Onboarding';
 import Upload from '../screens/Upload';
 import Chat from '../screens/Chat';
-import { Congrats, Flashcard, Minigames } from 'screens/minigames';
+import { Congrats, Flashcard, Minigames, Quiz } from 'screens/minigames';
 
 /* Define the types for the navigation stack */
 export type RootStackParamList = {
@@ -20,7 +20,9 @@ export type RootStackParamList = {
   Chat: { chatName: string };
   Flashcard: undefined;
   Congrats: { score?: number }; 
-  Minigames: undefined;};
+  Minigames: undefined;
+  Quiz: undefined;
+};
 
 const Stack = createStackNavigator<RootStackParamList>();
 
