@@ -6,6 +6,7 @@ import { Subtitle } from 'components/ui/typography';
 import { Body } from 'components/ui/typography';
 import { DefaultBackground } from 'components/background/DefaultBackground';
 import { Header } from 'components/ui/header/Header';
+import { ProgressBar } from 'components/ui/progressBar/ProgressBar';
 import { QuizOption } from 'components/ui/quiz/QuizOption';
 
 const QUESTIONS = [
@@ -119,29 +120,30 @@ const Quiz = () => {
 				<Header title="QUIZ" showBack />
 				{/* Progress bar */}
 				<View className="mt-4 flex-col px-6">
-					<Body size="sm" weight="regular" className="mb-1 self-end text-blue-300">
+					<Body
+						size="sm"
+						weight="regular"
+						className="mb-1 self-end text-blue-300">
 						{current + 1}/{TOTAL_QUESTIONS}
 					</Body>
-					<View className="h-4 w-full overflow-hidden rounded-full bg-neutrals-100">
-						<View
-							className="h-4 rounded-full bg-blue-300"
-							style={{
-								width: `${((current + 1) / TOTAL_QUESTIONS) * 100}%`,
-							}}
-						/>
-					</View>
+					<ProgressBar
+						value={((current + 1) / TOTAL_QUESTIONS) * 100}
+					/>
 				</View>
 
 				{/* Question */}
 				<View className="mx-4 mt-2 rounded-xl bg-neutrals-100 p-4 shadow-md">
-					<Subtitle size="md" weight="semibold" className="text-center text-blue-900">
+					<Subtitle
+						size="md"
+						weight="semibold"
+						className="text-center text-blue-900">
 						{currentQuestion.question}
 					</Subtitle>
 				</View>
 
 				{/* Options */}
-				<ScrollView className="px-4 mt-4">
-					<View className="mb-8 flex flex-col gap-1">
+				<ScrollView className="mt-8">
+					<View className="mb-8 gap-1">
 						{visibleOptions.map((opt, idx) => (
 							<QuizOption
 								key={idx}
@@ -166,14 +168,16 @@ const Quiz = () => {
 							/>
 						))}
 					</View>
-					<Button
-						size="md"
-						variant="primary"
-						radius={8}
-						disabled={!revealed && selected === null}
-						onPress={handleConfirmButton}>
-						{revealed ? 'Continuar' : 'Responder'}
-					</Button>
+					<View className="mx-4">
+						<Button
+							size="md"
+							variant="primary"
+							radius={8}
+							disabled={!revealed && selected === null}
+							onPress={handleConfirmButton}>
+							{revealed ? 'Continuar' : 'Responder'}
+						</Button>
+					</View>
 				</ScrollView>
 			</SafeAreaView>
 		</DefaultBackground>

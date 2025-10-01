@@ -40,7 +40,7 @@ const QuizOption = ({
 		<AnimatedPressable
 			onPress={editable && !disabled ? onPress : undefined}
 			disabled={disabled || !editable}
-			className={twMerge('mb-4 rounded-xl p-4 shadow-lg shadow-black', bgColor)}
+			className={twMerge('mx-4 mb-4 rounded-xl p-4 shadow-lg shadow-black', bgColor)}
 			accessibilityRole="button"
 			accessibilityState={{ selected: isSelected, disabled }}
 			layout={Layout.springify()}
