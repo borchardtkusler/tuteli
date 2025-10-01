@@ -12,17 +12,19 @@ import Onboarding from '../screens/Onboarding';
 import Upload from '../screens/Upload';
 import Chat from '../screens/Chat';
 import Register from '../screens/Register';
-import { Congrats, Flashcard, Minigames } from 'screens/minigames';
+import { Congrats, Flashcard, Minigames, Quiz } from 'screens/minigames';
 
 /* Define the types for the navigation stack */
 export type RootStackParamList = {
-  Onboarding: undefined;
-  Register: undefined;
-  Upload: undefined;
-  Chat: { chatName: string };
-  Flashcard: undefined;
-  Congrats: { score?: number }; 
-  Minigames: undefined;};
+	Onboarding: undefined;
+	Register: undefined;
+	Upload: undefined;
+	Chat: { chatName: string };
+	Flashcard: undefined;
+	Congrats: { score?: number };
+	Minigames: undefined;
+	Quiz: undefined;
+};
 
 const Stack = createStackNavigator<RootStackParamList>();
 

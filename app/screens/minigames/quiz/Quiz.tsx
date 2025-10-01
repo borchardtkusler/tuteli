@@ -133,14 +133,14 @@ const Quiz = () => {
 				</View>
 
 				{/* Question */}
-				<View className="mx-4 mb-6 mt-2 rounded-xl bg-white p-4 shadow-md">
+				<View className="mx-4 mt-2 rounded-xl bg-white p-4 shadow-md">
 					<Subtitle size="md" weight="semibold" className="text-center text-blue-900">
 						{currentQuestion.question}
 					</Subtitle>
 				</View>
 
 				{/* Options */}
-				<ScrollView className="px-4">
+				<ScrollView className="px-4 mt-4">
 					<View className="mb-8 flex flex-col gap-1">
 						{visibleOptions.map((opt, idx) => (
 							<QuizOption

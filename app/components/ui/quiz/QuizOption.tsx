@@ -55,7 +55,7 @@ const QuizOption = ({
 			<Body
 				size="lg"
 				weight="regular"
-				className={twMerge(textColor)}
+				className={twMerge(textColor, 'text-center')}
 				numberOfLines={isSelected ? undefined : 2}
 				ellipsizeMode="tail">
 				{text}
@@ -67,15 +67,9 @@ const QuizOption = ({
 					className="mt-2"
 					entering={ZoomIn.duration(400).delay(200)}
 					layout={Layout.springify()}>
-					<ScrollView
-						showsVerticalScrollIndicator={true}
-						contentContainerStyle={{ flexGrow: 1 }}
-						style={{ maxHeight: 80 }}
-					>
-						<Body size="sm" weight="regular">
-							{explanation}
-						</Body>
-					</ScrollView>
+					<Body size="sm" weight="regular">
+						{explanation}
+					</Body>
 				</AnimatedView>
 			)}
 		</AnimatedPressable>
