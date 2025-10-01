@@ -15,13 +15,13 @@ import { Congrats, Flashcard, Minigames, Quiz } from 'screens/minigames';
 
 /* Define the types for the navigation stack */
 export type RootStackParamList = {
-  Onboarding: undefined;
-  Upload: undefined;
-  Chat: { chatName: string };
-  Flashcard: undefined;
-  Congrats: { score?: number }; 
-  Minigames: undefined;
-  Quiz: undefined;
+	Onboarding: undefined;
+	Upload: undefined;
+	Chat: { chatName: string };
+	Flashcard: undefined;
+	Congrats: { score?: number };
+	Minigames: undefined;
+	Quiz: undefined;
 };
 
 const Stack = createStackNavigator<RootStackParamList>();
@@ -83,6 +83,9 @@ export default function AppNavigation() {
 				<Stack.Screen name="Upload" component={Upload} />
 				<Stack.Screen name="Chat" component={Chat} />
 				<Stack.Screen name="Minigames" component={Minigames} />
+				<Stack.Screen name="Flashcard" component={Flashcard} />
+				<Stack.Screen name="Quiz" component={Quiz} />
+				<Stack.Screen name="Congrats" component={Congrats} />
 			</Stack.Navigator>
 		</NavigationContainer>
 	);
