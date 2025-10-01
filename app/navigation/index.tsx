@@ -1,51 +1,90 @@
-import { createStaticNavigation, StaticParamList } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
+import { NavigationContainer } from '@react-navigation/native';
 import { useFonts } from 'expo-font';
-import { View, Text } from 'react-native';
+import { View, ActivityIndicator } from 'react-native';
+import { useEffect, useState, useCallback } from 'react'; // Adicionado useCallback
 
-/* Import screens' components here */
+import { useUserStore } from '../store/database/UserStore';
+import { useChatStore } from '../store/database/ChatStore';
+import { databaseService } from '../database/services/DatabaseService';
+
 import Onboarding from '../screens/Onboarding';
 import Upload from '../screens/Upload';
 import Chat from '../screens/Chat';
-import Quiz from 'screens/Quiz';
+import Register from '../screens/Register';
+import { Congrats, Flashcard, Minigames } from 'screens/minigames';
 
-/* Add screens to the navigator */
-const Stack = createStackNavigator({
-	screens: {
-		Onboarding,
-		Upload,
-		Chat,
-		Quiz,
-	},
-	initialRouteName: 'Onboarding',
-	screenOptions: {
-		headerShown: false
-	},
-});
+/* Define the types for the navigation stack */
+export type RootStackParamList = {
+  Onboarding: undefined;
+  Register: undefined;
+  Upload: undefined;
+  Chat: { chatName: string };
+  Flashcard: undefined;
+  Congrats: { score?: number }; 
+  Minigames: undefined;};
 
-type RootNavigatorParamList = StaticParamList<typeof Stack>;
-
-declare global {
-	namespace ReactNavigation {
-		// eslint-disable-next-line @typescript-eslint/no-empty-object-type
-		interface RootParamList extends RootNavigatorParamList {}
-	}
-}
-
-const Navigation = createStaticNavigation(Stack);
+const Stack = createStackNavigator<RootStackParamList>();
 
 export default function AppNavigation() {
+	const { currentUser } = useUserStore();
+	const { setCurrentChat } = useChatStore();
+	const [initialRoute, setInitialRoute] = useState<keyof RootStackParamList | null>(null);
+
 	const [fontsLoaded] = useFonts({
-		// Load custom fonts here
 		'Montserrat-Regular': require('../assets/fonts/Montserrat-Regular.ttf'),
 		'Montserrat-Bold': require('../assets/fonts/Montserrat-Bold.ttf'),
 	});
-	if (!fontsLoaded) {
+
+	const determineInitialRoute = useCallback(async (): Promise<keyof RootStackParamList> => {
+		if (!currentUser) return 'Onboarding';
+
+		try {
+			const defaultFolder = await databaseService.folders.getOrCreateDefault(
+				currentUser.id
+			);
+			if (!defaultFolder) return 'Upload';
+
+			const chats = await databaseService.chats.findByFolderId(defaultFolder.id);
+
+			if (!chats || chats.length === 0) return 'Upload';
+
+			await setCurrentChat(chats[0].id);
+			return 'Chat';
+		} catch (error) {
+			return 'Upload';
+		}
+	}, [currentUser, setCurrentChat]);
+
+	useEffect(() => {
+		const initialize = async () => {
+			if (fontsLoaded) {
+				const route = await determineInitialRoute();
+				setInitialRoute(route);
+			}
+		};
+		initialize();
+	}, [fontsLoaded, determineInitialRoute]);
+
+	if (!fontsLoaded || !initialRoute) {
 		return (
 			<View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-				<Text>Loading Fonts...</Text>
+				<ActivityIndicator size="large" />
 			</View>
 		);
 	}
-	return <Navigation />;
+
+	return (
+		<NavigationContainer>
+			<Stack.Navigator
+				initialRouteName={initialRoute}
+				screenOptions={{ headerShown: false }}>
+				<Stack.Screen name="Onboarding" component={Onboarding} />
+				<Stack.Screen name="Register" component={Register} />
+				<Stack.Screen name="Upload" component={Upload} />
+				<Stack.Screen name="Chat" component={Chat} />
+				<Stack.Screen name="Minigames" component={Minigames} />
+			</Stack.Navigator>
+		</NavigationContainer>
+	);
 }

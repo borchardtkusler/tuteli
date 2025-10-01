@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { FAB } from 'react-native-paper';
 import { SendHorizontal, Gamepad2 } from 'lucide-react-native';
 import { ScrollView } from 'react-native-gesture-handler';
@@ -10,39 +10,70 @@ import { TextInputField } from 'components/ui/form/TextInputField';
 import { DefaultBackground } from 'components/background/DefaultBackground';
 import { ShortcutCard, ShortcutItem } from 'components/ui/chat/ShortcutCard';
 import { Body } from 'components/ui/typography';
+import { useChatStore } from 'store/database/ChatStore';
+import { ChatService } from '../services/ChatService';
+import { useUserStore } from 'store/database/UserStore';
 
-type Message = {
-	id: number;
-	text: string;
-	author: 'user' | 'chat';
-};
-
-const Chat = ({ route }: { route: { params: { chatName: string } } }) => {
-  	const { chatName } = route.params;
+const Chat = ({ route }: { route?: { params?: { chatName?: string } } }) => {
 	const scrollRef = useRef<ScrollView | null>(null);
 	const [newMessage, setNewMessage] = useState('');
-	const [messages, setMessages] = useState<Message[]>([]);
+	const [isSending, setIsSending] = useState(false);
+	const { currentUser } = useUserStore();
 
-	const handleSend = (message : string) => {
-		setMessages([
-			...messages,
-			{
-				id: messages.length + 1,
-				text: message,
-				author: 'user',
-			},
-			{
-				id: messages.length + 2,
-				text: 'O processo de aprendizagem envolve diferentes etapas que estimulam a curiosidade e incentivam a reflexão sobre o conhecimento. Ao longo das atividades, os estudantes desenvolvem habilidades de análise, interpretação e comunicação, ampliando sua compreensão sobre temas diversos. A troca de ideias, seja em trabalhos em grupo ou em discussões orientadas, contribui para o desenvolvimento do pensamento crítico e da autonomia. Esse movimento contínuo de observação, questionamento e construção do saber torna-se fundamental para o crescimento pessoal e coletivo dentro do ambiente escolar.',
-				author: 'chat',
-			}
-		]);
+	const {
+		currentChat,
+		currentChatMessages,
+		createMessage,
+		refreshCurrentChat,
+		getAIMessagesContext,
+	} = useChatStore();
 
-		setNewMessage('');
+	useEffect(() => {
+		if (currentChat) {
+			refreshCurrentChat();
+		}
+	}, [currentChat, refreshCurrentChat]);
 
-		setTimeout(() => {
-			scrollRef.current?.scrollToEnd({ animated: true });
-		}, 500);
+	const handleSend = async (message: string) => {
+		if (!message.trim() || !currentChat || isSending) {
+			return;
+		}
+
+		setIsSending(true);
+
+		try {
+			await createMessage({
+				sender: 'user',
+				content: message,
+				chatId: currentChat.id,
+			});
+
+			// Busca o contexto das mensagens da IA (primeira + últimas 4)
+			const content = getAIMessagesContext();
+
+			const aiResponse = await ChatService.sendMessage({
+				message: message,
+				content: content,
+				userId: currentUser?.id || undefined,
+			});
+
+			await createMessage({
+				sender: 'ai',
+				content: aiResponse.responseText,
+				chatId: currentChat.id,
+			});
+
+			setNewMessage('');
+
+			// Scroll para o final
+			setTimeout(() => {
+				scrollRef.current?.scrollToEnd({ animated: true });
+			}, 500);
+		} catch (error) {
+			console.error(error);
+		} finally {
+			setIsSending(false);
+		}
 	};
 
 	const shortcuts: ShortcutItem[] = [
@@ -74,43 +105,93 @@ const Chat = ({ route }: { route: { params: { chatName: string } } }) => {
 
 	return (
 		<DefaultBackground>
-			<KeyboardAvoidingView 
+			<KeyboardAvoidingView
 				behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
 				className="flex-1"
-				keyboardVerticalOffset={16}
-			>
+				keyboardVerticalOffset={16}>
 				<View className="flex-1 justify-between px-4">
 					<View className="flex-1">
-						<Header showBack title={chatName} className="my-4" />
+						<Header
+							showBack
+							title={currentChat?.title || 'Chat'}
+							className="my-4"
+						/>
 
-						<ScrollView ref={scrollRef} className="flex-1" contentContainerStyle={{ flexGrow: 1 }} showsVerticalScrollIndicator={false}>
-							{messages.map((message) => message.author === "user" ? (
-								<MessageBubble
-									key={message.id}
-									text={message.text}
-								/>
-							) : (
-								<Body className="my-2" weight="regular" size="md" key={message.id}>
-									{message.text}
-								</Body>
-							))}
+						<ScrollView
+							ref={scrollRef}
+							className="flex-1"
+							contentContainerStyle={{ flexGrow: 1 }}
+							showsVerticalScrollIndicator={false}>
+							{currentChatMessages
+								.sort((a, b) => {
+									const dateA =
+										a.createdAt instanceof
+										Date
+											? a.createdAt
+											: new Date(
+													a.createdAt
+												);
+									const dateB =
+										b.createdAt instanceof
+										Date
+											? b.createdAt
+											: new Date(
+													b.createdAt
+												);
+									return (
+										dateA.getTime() -
+										dateB.getTime()
+									);
+								})
+								.map((message) =>
+									message.sender ===
+									'user' ? (
+										<MessageBubble
+											key={
+												message.id
+											}
+											text={
+												message.content
+											}
+										/>
+									) : (
+										<Body
+											className="my-2"
+											weight="regular"
+											size="md"
+											key={
+												message.id
+											}>
+											{
+												message.content
+											}
+										</Body>
+									)
+								)}
 						</ScrollView>
 					</View>
 
 					<View>
-						<View className="absolute right-0 -top-16">
+						<View className="absolute -top-16 right-0">
 							<FAB
 								size="medium"
 								className="bg-[#A08794]"
 								color="black"
 								mode="elevated"
-								icon={({ color, size }) => <Gamepad2 color={color} size={size} />}
+								icon={({ color, size }) => (
+									<Gamepad2
+										color={color}
+										size={size}
+									/>
+								)}
 								onPress={() => {}}
 							/>
 						</View>
 						<FlatList
 							data={shortcuts}
-							keyExtractor={(_, index) => index.toString()}
+							keyExtractor={(_, index) =>
+								index.toString()
+							}
 							renderItem={renderItem}
 							horizontal
 							showsHorizontalScrollIndicator={false}
