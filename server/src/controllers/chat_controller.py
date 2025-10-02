@@ -23,17 +23,17 @@ class ChatController(InterfaceChatController):
                     'success': False,
                     'error': 'No JSON data provided'
                 }), 400
-            
-            message = data.get('message')
-            if not message:
+
+            files = data.get('files', [])
+            if not files:
                 return jsonify({
                     'success': False,
-                    'error': 'Message is required'
+                    'error': 'Files are required'
                 }), 400
-            
+
             ai_provider = data.get('ai_provider', 'gemini')
             
-            chat = self.chat_service.create_chat(message, ai_provider)
+            chat = self.chat_service.create_chat(files, ai_provider)
             return jsonify({
                 'success': True,
                 'data': chat.to_dict()

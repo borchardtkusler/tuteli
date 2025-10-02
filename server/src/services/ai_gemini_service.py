@@ -1,4 +1,6 @@
 import os
+import base64
+import tempfile
 from src.utils.prompt.gemini import summarize_prompt
 from typing import List, Optional, Dict, Any
 from google import genai
@@ -19,34 +21,54 @@ class GeminiAIService(InterfaceAIService):
         
         self.client = genai.Client(api_key=self.api_key)
 
-    def create_chat(self, message: str, support_type: str = "summarize") -> AIResponse:
+    def create_chat(self, files: List[dict] = [], support_type: str = "summarize") -> AIResponse:
         """Create a new chat with Gemini AI"""
-        # try:
-        if support_type == "summarize":
-            message = summarize_prompt.prompt_create_chat(message)
-            print("Prompt for summarize:", message)
-        
-        response = self.client.models.generate_content(
-            model=self.model_name,
-            contents=message
-        )
-        
-        response_text = response.text if hasattr(response, 'text') else str(response)
-        
-        return AIResponse(
-            content=response_text,
-            model=self.model_name,
-            usage=self._extract_usage(response),
-            metadata={"provider": "gemini"}
-        )
-        # except Exception as e:
-        #     raise Exception(f"Gemini AI request failed: {str(e)}")
+        try:
+            # Processar arquivos para extrair conteúdo
+            uploaded_files = self._process_files(files)
+            
+            if support_type == "summarize":
+                prompt_text = summarize_prompt.prompt_create_chat()
+            
+            # Criar parts para arquivos carregados
+            file_parts = []
+            for uploaded_file in uploaded_files:
+                file_parts.append(types.Part.from_uri(
+                    file_uri=uploaded_file.uri, 
+                    mime_type=uploaded_file.mime_type
+                ))
+            
+            # Criar conteúdo para o Gemini
+            contents = [
+                types.Content(
+                    role="user",
+                    parts=file_parts + [types.Part.from_text(text=prompt_text)]
+                )
+            ]
+            
+            response = self.client.models.generate_content(
+                model=self.model_name,
+                contents=contents,
+            )
+
+            response_text = response.text if hasattr(response, 'text') else str(response)
+            
+            return AIResponse(
+                content=response_text,
+                model=self.model_name,
+                usage=self._extract_usage(response),
+                metadata={"provider": "gemini"}
+            )
+        except Exception as e:
+            raise Exception(f"Gemini AI request failed: {str(e)}")
     
-    def send_message(self, message: str, context: str = None):
+    def send_message(self, message: str, context: List[str] = None):
         """Send a message to Gemini AI"""
         try:
-            contents = self._build_contents(message, conversation_history, system_prompt)
-            
+            prompt = summarize_prompt.prompt_send_message_continuous(message, context)
+
+            contents = [types.Part.from_text(text=prompt)]
+
             response = self.client.models.generate_content(
                 model=self.model_name,
                 contents=contents
@@ -62,6 +84,25 @@ class GeminiAIService(InterfaceAIService):
             )
         except Exception as e:
             raise Exception(f"Gemini AI request failed: {str(e)}")
+
+    def _process_files(self, files: List[dict]) -> List[dict]:
+        uploads = []
+        for file in files:
+            name = file["name"]
+            type = file["type"]
+            data = file["data"]
+
+            blob = base64.b64decode(data)
+
+            temp_dir = tempfile.gettempdir()
+            temp_path = os.path.join(temp_dir, name)
+
+            with open(temp_path, "wb") as f:
+                f.write(blob)
+
+            uploaded_file = self.client.files.upload(file=temp_path)
+            uploads.append(uploaded_file)
+        return uploads
 
     def get_model_name(self) -> str:
         """Get the model name"""

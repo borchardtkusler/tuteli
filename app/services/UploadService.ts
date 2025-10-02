@@ -10,24 +10,41 @@ export interface UploadRequest {
 }
 
 export class UploadService {
-	private static readonly MOCK_DELAY = 2000; // 2 segundos para simular requisição
-
 	/**
-	 * Mock da requisição HTTP para upload de arquivos
+	 * Requisição HTTP para upload de arquivos
 	 * @param request - Dados do upload (files e userId)
 	 * @returns Promise com responseText da IA
 	 */
 	static async uploadFiles(request: UploadRequest): Promise<UploadResponse> {
-		// Simula delay de rede
-		await new Promise(resolve => setTimeout(resolve, this.MOCK_DELAY));
+		const url = `${process.env.EXPO_PUBLIC_API_URL}/api/chat/create`;
 
-		// Mock da resposta baseada nos arquivos enviados
-		const fileNames = request.files.map(file => file.name).join(', ');
+		const filesData = request.files.map(file => ({
+			name: file.name,
+			type: file.type,
+			data: file.base64 || ""
+		}));
 
-		const mockResponseText = `Olá! Analisei os arquivos que você enviou: ${fileNames}.`
+		const body = {
+			userId: request.userId,
+			files: filesData
+		}
 
-		const response = {
-			responseText: mockResponseText
+		const apiResponse = await fetch(url, {
+			method: 'POST',
+			headers: {
+				'Content-Type': 'application/json',
+			},
+			body: JSON.stringify(body),
+		});
+
+		if (!apiResponse.ok) {
+			throw new Error(`Upload failed with status ${apiResponse.status}`);
+		}
+
+		const content = await apiResponse.json();
+
+		const response: UploadResponse = {
+			responseText: content.data?.content || content.responseText || 'Arquivo processado com sucesso',
 		};
 
 		return response;
