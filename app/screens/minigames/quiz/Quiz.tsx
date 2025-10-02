@@ -142,8 +142,8 @@ const Quiz = () => {
 				</View>
 
 				{/* Options */}
-				<View className="mt-8 flex-1">
-					<FlatList
+				<View className="flex-1">
+					<FlatList className='pt-8'
 						data={visibleOptions}
 						keyExtractor={(item, index) => index.toString()}
 						renderItem={({ item: opt, index }) => (
