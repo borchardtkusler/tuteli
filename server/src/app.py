@@ -4,11 +4,10 @@ from flask import Flask
 from flask_cors import CORS
 from src.services.chat_service import ChatService
 from src.controllers.chat_controller import ChatController
-from src.utils.shared.db.base import Base, db
+from src.utils.shared.db.base import db 
 
 app = Flask(__name__)
 
-# Enable CORS for all routes
 CORS(app, resources={
     r"/*": {
         "origins": "*",
@@ -21,22 +20,19 @@ if os.getenv("FLASK_ENV") == "development":
     app.config.from_object(DevConfig)
 else:
     app.config.from_object(ProdConfig)
- 
+
 db.init_app(app)
 
 with app.app_context():
-    # # Create tables if they don't exist
-    # db.create_all()
-    # # Inject repositories using the current db.session
-    # app.chat_repository = ChatRepository(db.session)
-    # Inject services using the repositories
+    db.create_all()  
     app.chat_service = ChatService()
-    # Inject controllers using the services
     app.chat_controller = ChatController(app.chat_service)
 
-# Register routes for building, room, user, and chat controllers
 app.register_blueprint(app.chat_controller.blueprint)
 
 @app.route('/')
 def health_check():
     return {'message': 'Alive!'}, 200
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=5000, debug=True)
