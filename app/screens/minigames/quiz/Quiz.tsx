@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { View, SafeAreaView, FlatList } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import { StackNavigationProp } from '@react-navigation/stack';
 import { Button } from 'components/ui/button/Button';
 import { Subtitle } from 'components/ui/typography';
 import { Body } from 'components/ui/typography';
@@ -8,6 +9,11 @@ import { DefaultBackground } from 'components/background/DefaultBackground';
 import { Header } from 'components/ui/header/Header';
 import { ProgressBar } from 'components/ui/progressBar/ProgressBar';
 import { QuizOption } from 'components/ui/quiz/QuizOption';
+
+// ADIÇÃO: Importar o tipo de navegação
+import { RootStackParamList } from '../../navigation';
+
+type QuizNavigationProp = StackNavigationProp<RootStackParamList, 'Quiz'>;
 
 const QUESTIONS = [
 	{
@@ -71,15 +77,14 @@ const QUESTIONS = [
 
 const TOTAL_QUESTIONS = QUESTIONS.length;
 
-// To be used in Quiz final screen to show results
-export let finalScore = 0;
-
 const Quiz = () => {
 	const [current, setCurrent] = useState(0);
 	const [selected, setSelected] = useState<number | null>(null);
 	const [revealed, setRevealed] = useState(false);
 	const [score, setScore] = useState(0);
-	const navigation = useNavigation();
+
+	// CORREÇÃO: Tipagem correta da navegação
+	const navigation = useNavigation<QuizNavigationProp>();
 
 	const currentQuestion = QUESTIONS[current];
 
@@ -100,9 +105,17 @@ const Quiz = () => {
 				setSelected(null);
 				setRevealed(false);
 			} else {
-				finalScore = score;
-				// TODO: Navigate to results screen
-				// navigation.navigate('QuizResults');
+				// CORREÇÃO: Calcular score final corretamente
+				let finalScore = score;
+				if (currentQuestion.options[selected!].isCorrect) {
+					finalScore = score + 1;
+				}
+
+				// CORREÇÃO: Navegação tipada
+				navigation.navigate('QuizResults', {
+					score: finalScore,
+					totalQuestions: TOTAL_QUESTIONS,
+				});
 			}
 		}
 	};
@@ -144,51 +157,51 @@ const Quiz = () => {
 				{/* Options */}
 				<View className="flex-1">
 					<FlatList className='pt-8'
-						data={visibleOptions}
-						keyExtractor={(item, index) => index.toString()}
-						renderItem={({ item: opt, index }) => (
-							<View className="mb-1">
-								<QuizOption
-									text={opt.text}
-									explanation={
-										opt.explanation
-									}
-									isSelected={
-										selected === currentQuestion.options.indexOf(opt)
-									}
-									isCorrect={opt.isCorrect}
-									revealed={revealed}
-									onPress={() =>
-										handleSelect(
-											currentQuestion.options.indexOf(
-												opt
-											)
-										)
-									}
-									editable={!revealed}
-								/>
-							</View>
-						)}
-						ListFooterComponent={
-							<View className="mx-4 mb-8 mt-4">
-								<Button
-									size="md"
-									variant="primary"
-									radius={8}
-									disabled={
-										!revealed &&
-										selected === null
-									}
-									onPress={
-										handleConfirmButton
-									}>
-									{revealed
-										? 'Continuar'
-										: 'Responder'}
-								</Button>
-							</View>
-						}
-						showsVerticalScrollIndicator={true}
+						  data={visibleOptions}
+						  keyExtractor={(item, index) => index.toString()}
+						  renderItem={({ item: opt, index }) => (
+							  <View className="mb-1">
+								  <QuizOption
+									  text={opt.text}
+									  explanation={
+										  opt.explanation
+									  }
+									  isSelected={
+										  selected === currentQuestion.options.indexOf(opt)
+									  }
+									  isCorrect={opt.isCorrect}
+									  revealed={revealed}
+									  onPress={() =>
+										  handleSelect(
+											  currentQuestion.options.indexOf(
+												  opt
+											  )
+										  )
+									  }
+									  editable={!revealed}
+								  />
+							  </View>
+						  )}
+						  ListFooterComponent={
+							  <View className="mx-4 mb-8 mt-4">
+								  <Button
+									  size="md"
+									  variant="primary"
+									  radius={8}
+									  disabled={
+										  !revealed &&
+										  selected === null
+									  }
+									  onPress={
+										  handleConfirmButton
+									  }>
+									  {revealed
+										  ? 'Continuar'
+										  : 'Responder'}
+								  </Button>
+							  </View>
+						  }
+						  showsVerticalScrollIndicator={true}
 					/>
 				</View>
 			</SafeAreaView>
