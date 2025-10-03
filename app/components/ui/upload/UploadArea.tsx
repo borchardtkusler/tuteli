@@ -1,12 +1,14 @@
 import React from "react";
 import { FilePlus } from "lucide-react-native";
 import * as DocumentPicker from "expo-document-picker";
+import * as FileSystem from "expo-file-system";
 import { View, Text, TouchableOpacity, FlatList } from "react-native";
 
 type UploadedFile = {
 	name: string;
 	type: string;
 	file: any;
+	base64?: string; // Novo campo para armazenar os dados em base64
 };
 
 type UploadAreaProps = {
@@ -16,15 +18,34 @@ type UploadAreaProps = {
 
 export const UploadArea: React.FC<UploadAreaProps> = ({ files, onFilesChange }) => {
 	const handlePick = async () => {
-		const result = await DocumentPicker.getDocumentAsync();
+		const result = await DocumentPicker.getDocumentAsync({
+			copyToCacheDirectory: true, // Importante para garantir que o arquivo possa ser lido pelo FileSystem
+		});
 		if (!result.canceled && result.assets && result.assets.length > 0) {
 			const asset = result.assets[0];
-			const newFile: UploadedFile = {
-				name: asset.name ?? "Arquivo",
-				type: asset.mimeType || "",
-				file: asset,
-			};
-			onFilesChange([...files, newFile]);
+			try {
+				// Ler o arquivo como base64
+				const base64Data = await FileSystem.readAsStringAsync(asset.uri, {
+					encoding: FileSystem.EncodingType.Base64,
+				});
+				
+				const newFile: UploadedFile = {
+					name: asset.name ?? "Arquivo",
+					type: asset.mimeType || "",
+					file: asset,
+					base64: base64Data, // Armazenar os dados em base64
+				};
+				onFilesChange([...files, newFile]);
+			} catch (error) {
+				console.error("Erro ao ler o arquivo como base64:", error);
+				// Caso ocorra um erro, ainda adiciona o arquivo sem o base64
+				const newFile: UploadedFile = {
+					name: asset.name ?? "Arquivo",
+					type: asset.mimeType || "",
+					file: asset,
+				};
+				onFilesChange([...files, newFile]);
+			}
 		}
 	};
 

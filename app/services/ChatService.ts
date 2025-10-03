@@ -4,35 +4,42 @@ export interface ChatResponse {
 
 export interface ChatRequest {
 	message: string;
-	content: string[]; 
+	context: string[];
 	userId?: string;
 }
 
 export class ChatService {
-	private static readonly MOCK_DELAY = 1500; // 1.5 segundos para simular requisição da IA
-
 	/**
-	 * Mock da requisição HTTP para envio de mensagem e resposta da IA
-	 * @param request - Dados da mensagem (message, content com contexto das últimas 5 mensagens da IA, userId)
+	 * Requisição HTTP para envio de mensagem e resposta da IA
+	 * @param request - Dados da mensagem (message, context com contexto das últimas 5 mensagens da IA, userId)
 	 * @returns Promise com responseText da IA
 	 */
 	static async sendMessage(request: ChatRequest): Promise<ChatResponse> {
-		// Simula delay de rede/processamento da IA
-		await new Promise((resolve) => setTimeout(resolve, this.MOCK_DELAY));
+		const url = `${process.env.EXPO_PUBLIC_API_URL}/api/chat/send_message`;
+		const body = {
+			userId: request.userId,
+			message: request.message,
+			context: request.context
+		}
 
-		const mockResponses = [
-			'Obrigado pela sua pergunta! Com base no material que você enviou, posso ajudá-lo de várias formas. Que tipo de ajuda você gostaria de receber?',
-			'Entendi sua solicitação. Vou analisar o conteúdo e preparar uma resposta personalizada para você.',
-			'Excelente pergunta! Baseado nos documentos fornecidos, posso criar um resumo detalhado ou explicar conceitos específicos.',
-			'Perfeito! Vou processar sua solicitação e gerar o conteúdo que você precisa com base no material estudado.',
-			'Ótima ideia! Posso ajudar você a compreender melhor esse tópico através de explicações práticas e exemplos.',
-		];
+		console.log(body)
 
-		const randomResponse =
-			mockResponses[Math.floor(Math.random() * mockResponses.length)];
+		const apiResponse = await fetch(url, {
+			method: 'POST',
+			headers: {
+				'Content-Type': 'application/json',
+			},
+			body: JSON.stringify(body),
+		});
+
+		if (!apiResponse.ok) {
+			throw new Error(`Chat failed with status ${apiResponse.status}`);
+		}
+		
+		const content = await apiResponse.json();
 
 		const response: ChatResponse = {
-			responseText: randomResponse,
+			responseText: content.data?.content || content.responseText || 'Mensagem processada com sucesso',
 		};
 
 		return response;

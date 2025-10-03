@@ -51,11 +51,11 @@ const Chat = ({ route }: { route?: { params?: { chatName?: string } } }) => {
 			});
 
 			// Busca o contexto das mensagens da IA (primeira + últimas 4)
-			const content = getAIMessagesContext();
+			const context = getAIMessagesContext();
 
 			const aiResponse = await ChatService.sendMessage({
 				message: message,
-				content: content,
+				context: context,
 				userId: currentUser?.id || undefined,
 			});
 
