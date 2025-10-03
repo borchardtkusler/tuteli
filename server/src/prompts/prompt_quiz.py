@@ -27,18 +27,17 @@ Você é um tutor virtual e especialista em pedagogia, criando quizzes para cria
 
 **Formato de Saída (JSON Obrigatório):**
 ```json
-{{
+{
   "quizz": [
-    {{
-      "id": 1,
+    {
       "question": "string",
       "correct_answer": "string",
       "wrong_answer_1": "string",
       "wrong_answer_2": "string",
       "wrong_answer_3": "string",
       "explanation": "string"
-    }}
+    }
   ]
-}}
+}
     """
     return prompt

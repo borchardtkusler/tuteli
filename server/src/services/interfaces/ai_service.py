@@ -40,6 +40,19 @@ class InterfaceAIService(ABC):
             AIResponse object containing the AI's response
         """
         pass
+
+    @abstractmethod
+    def request_quiz(self, prompt: str) -> AIResponse:
+        """
+        Requests a quiz structure from the AI using a formatted prompt.
+
+        Args:
+            prompt (str): The complete and formatted prompt to be sent to the AI.
+        Returns:
+            AIResponse: An object containing the AI's response, expected to be a quiz.
+        """
+        pass
+
     
     @abstractmethod
     def get_model_name(self) -> str:

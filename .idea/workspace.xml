@@ -5,9 +5,18 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="51789919-b1ad-4b0b-8a9d-76ad732433ea" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/.idea/copilot.data.migration.ask2agent.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/server/src/controllers/interfaces/quiz_controller.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/server/src/controllers/quiz_controller.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/server/src/services/interfaces/quiz_service.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/server/src/services/quiz_service.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/tuteli.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/tuteli.iml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/server/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/src/prompts/promp_flashcard.py" beforeDir="false" afterPath="$PROJECT_DIR$/server/src/prompts/promp_flashcard.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/src/prompts/prompt_quiz.py" beforeDir="false" afterPath="$PROJECT_DIR$/server/src/prompts/prompt_quiz.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/src/services/ai_gemini_service.py" beforeDir="false" afterPath="$PROJECT_DIR$/server/src/services/ai_gemini_service.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/src/services/interfaces/ai_service.py" beforeDir="false" afterPath="$PROJECT_DIR$/server/src/services/interfaces/ai_service.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -38,8 +47,9 @@
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;feat/US-5-2-1&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/Júnior/tuteli&quot;,
+    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;feat/US-5-2-2&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/Júnior/tuteli/server/src/services&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
@@ -50,6 +60,10 @@
   }
 }</component>
   <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\Júnior\tuteli\server\src\services" />
+      <recent name="C:\Users\Júnior\tuteli\server\src\services\interfaces" />
+    </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\Users\Júnior\tuteli\server\src\prompts" />
     </key>
@@ -75,7 +89,12 @@
       <workItem from="1757898901758" duration="1244000" />
       <workItem from="1758764339469" duration="86000" />
       <workItem from="1758926234738" duration="6383000" />
-      <workItem from="1758934888331" duration="322000" />
+      <workItem from="1758934888331" duration="860000" />
+      <workItem from="1758987705813" duration="601000" />
+      <workItem from="1759101801839" duration="1670000" />
+      <workItem from="1759277589193" duration="6511000" />
+      <workItem from="1759365186623" duration="9303000" />
+      <workItem from="1759452168913" duration="4537000" />
     </task>
     <servers />
   </component>

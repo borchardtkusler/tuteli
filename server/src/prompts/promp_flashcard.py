@@ -24,19 +24,19 @@ Você é um tutor virtual e especialista em pedagogia, criando flashcards para c
 
 **Formato de Saída (JSON Obrigatório):**
 ```json
-{{
+{
   "flashcard": [
-    {{
+    {
       "id": 1,
       "question": "string",
       "answer": "string"
-    }},
-    {{
+    },
+    {
       "id": 2,
       "question": "string",
       "answer": "string"
-    }}
+    }
   ]
-}}
+}
     """
     return prompt
