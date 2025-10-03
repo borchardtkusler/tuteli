@@ -2,7 +2,7 @@ import { createStackNavigator } from '@react-navigation/stack';
 import { NavigationContainer } from '@react-navigation/native';
 import { useFonts } from 'expo-font';
 import { View, ActivityIndicator } from 'react-native';
-import { useEffect, useState, useCallback } from 'react'; // Adicionado useCallback
+import { useEffect, useState, useCallback } from 'react';
 
 import { useUserStore } from '../store/database/UserStore';
 import { useChatStore } from '../store/database/ChatStore';
@@ -14,6 +14,9 @@ import Chat from '../screens/Chat';
 import Register from '../screens/Register';
 import { Congrats, Flashcard, Minigames, Quiz } from 'screens/minigames';
 
+// ADIÇÃO: Importar QuizResults
+import QuizResults from '../screens/minigames/quiz/QuizResults';
+
 /* Define the types for the navigation stack */
 export type RootStackParamList = {
 	Onboarding: undefined;
@@ -24,6 +27,11 @@ export type RootStackParamList = {
 	Congrats: { score?: number };
 	Minigames: undefined;
 	Quiz: undefined;
+	// ADIÇÃO: Tipagem para QuizResults
+	QuizResults: {
+		score: number;
+		totalQuestions: number;
+	};
 };
 
 const Stack = createStackNavigator<RootStackParamList>();
@@ -90,6 +98,8 @@ export default function AppNavigation() {
 				<Stack.Screen name="Flashcard" component={Flashcard} />
 				<Stack.Screen name="Quiz" component={Quiz} />
 				<Stack.Screen name="Congrats" component={Congrats} />
+				{/* ADIÇÃO: Registrar QuizResults */}
+				<Stack.Screen name="QuizResults" component={QuizResults} />
 			</Stack.Navigator>
 		</NavigationContainer>
 	);
