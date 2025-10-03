@@ -132,3 +132,19 @@ class GeminiAIService(InterfaceAIService):
         except:
             pass
         return None
+    
+    def request_flashcard(self, chat_history: str) -> AIResponse:
+        response = self.client.models.generate_content(
+            model=self.model_name,
+            contents=chat_history
+        )
+
+        response_text = response.text if hasattr(response, 'text') else str(response)
+        print(response_text)
+
+        return AIResponse(
+            content=response_text,
+            model=self.model_name,
+            usage=self._extract_usage(response),
+            metadata={"provider": "gemini"}
+        )
