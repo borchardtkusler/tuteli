@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { View, SafeAreaView, ScrollView } from 'react-native';
+import { View, SafeAreaView, FlatList } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { Button } from 'components/ui/button/Button';
 import { Subtitle } from 'components/ui/typography';
@@ -119,7 +119,7 @@ const Quiz = () => {
 			<SafeAreaView className="flex-1">
 				<Header title="QUIZ" showBack />
 				{/* Progress bar */}
-				<View className="mt-4 flex-col px-6">
+				<View className="mt-4 flex-col mx-4">
 					<Body
 						size="sm"
 						weight="regular"
@@ -136,49 +136,61 @@ const Quiz = () => {
 					<Subtitle
 						size="md"
 						weight="semibold"
-						className="text-center text-blue-900">
+						className="text-center text-blue-300">
 						{currentQuestion.question}
 					</Subtitle>
 				</View>
 
 				{/* Options */}
-				<ScrollView className="mt-8">
-					<View className="mb-8 gap-1">
-						{visibleOptions.map((opt, idx) => (
-							<QuizOption
-								key={idx}
-								text={opt.text}
-								explanation={opt.explanation}
-								isSelected={
-									selected ===
-									currentQuestion.options.indexOf(
-										opt
-									)
-								}
-								isCorrect={opt.isCorrect}
-								revealed={revealed}
-								onPress={() =>
-									handleSelect(
-										currentQuestion.options.indexOf(
-											opt
+				<View className="flex-1">
+					<FlatList className='pt-8'
+						data={visibleOptions}
+						keyExtractor={(item, index) => index.toString()}
+						renderItem={({ item: opt, index }) => (
+							<View className="mb-1">
+								<QuizOption
+									text={opt.text}
+									explanation={
+										opt.explanation
+									}
+									isSelected={
+										selected === currentQuestion.options.indexOf(opt)
+									}
+									isCorrect={opt.isCorrect}
+									revealed={revealed}
+									onPress={() =>
+										handleSelect(
+											currentQuestion.options.indexOf(
+												opt
+											)
 										)
-									)
-								}
-								editable={!revealed}
-							/>
-						))}
-					</View>
-					<View className="mx-4">
-						<Button
-							size="md"
-							variant="primary"
-							radius={8}
-							disabled={!revealed && selected === null}
-							onPress={handleConfirmButton}>
-							{revealed ? 'Continuar' : 'Responder'}
-						</Button>
-					</View>
-				</ScrollView>
+									}
+									editable={!revealed}
+								/>
+							</View>
+						)}
+						ListFooterComponent={
+							<View className="mx-4 mb-8 mt-4">
+								<Button
+									size="md"
+									variant="primary"
+									radius={8}
+									disabled={
+										!revealed &&
+										selected === null
+									}
+									onPress={
+										handleConfirmButton
+									}>
+									{revealed
+										? 'Continuar'
+										: 'Responder'}
+								</Button>
+							</View>
+						}
+						showsVerticalScrollIndicator={true}
+					/>
+				</View>
 			</SafeAreaView>
 		</DefaultBackground>
 	);
